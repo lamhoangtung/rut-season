@@ -2,9 +2,9 @@
 
 A third-person 3D game for the browser. You are a wild bull elk, from the first frost to the calves in June.
 
-**[Play it](https://elk.lamhoangtung.io.vn/)** · [How it was made](https://elk.lamhoangtung.io.vn/story/)
+**[Play it](https://elk.lamhoangtung.io.vn/)** · [Watch the trailer](https://elk.lamhoangtung.io.vn/story/media/trailer.mp4) (54 seconds, with sound, [Full HD file](https://github.com/lamhoangtung/rut-season/releases/latest/download/rut-season-trailer.mp4)) · [How it was made](https://elk.lamhoangtung.io.vn/story/)
 
-[![A bull elk calling in front of snowy mountains](https://elk.lamhoangtung.io.vn/story/media/bugle.jpg)](https://elk.lamhoangtung.io.vn/)
+[![Rut season. Play it free in your browser](https://elk.lamhoangtung.io.vn/story/media/trailer.jpg)](https://elk.lamhoangtung.io.vn/story/media/trailer.mp4)
 
 - Eleven chapters, about 20 to 30 minutes, with saved progress and three difficulty levels. After that, free roam with a task for every day.
 - He walks, trots, gallops, sidesteps, jumps, grazes, drinks, lies down, rests and gets up. Every hoof is planted by the game itself, there are no recorded animations.
@@ -46,6 +46,7 @@ Then open the address it prints. The 3D library ([three.js](https://threejs.org)
 | `game/` | The whole game: `index.html`, plain JavaScript modules in `js/`, models and textures in `assets/` |
 | `story/` | The page about how the game was made, with films and before and after pictures |
 | `tools/` | The scripts that made the models and textures (Python with Blender, Node, a little C) |
+| `trailer/` | The scripts that film the trailer out of the game and play its music |
 | `tests/` | The checks: gait, clipping, fights, every chapter played by a program, sound, speed |
 | `elk.glb` | The elk as a standard 3D file with 15 movements, for Blender or any game engine |
 
