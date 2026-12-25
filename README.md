@@ -4,7 +4,7 @@ A third-person 3D game for the browser. You are a wild bull elk, from the first 
 
 **[Play it](https://elk.lamhoangtung.io.vn/)** · [How it was made](https://elk.lamhoangtung.io.vn/story/)
 
-![A bull elk calling in front of snowy mountains](story/media/bugle.jpg)
+[![A bull elk calling in front of snowy mountains](https://elk.lamhoangtung.io.vn/story/media/bugle.jpg)](https://elk.lamhoangtung.io.vn/)
 
 - Eleven chapters, about 20 to 30 minutes, with saved progress and three difficulty levels. After that, free roam with a task for every day.
 - He walks, trots, gallops, sidesteps, jumps, grazes, drinks, lies down, rests and gets up. Every hoof is planted by the game itself, there are no recorded animations.
