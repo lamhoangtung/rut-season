@@ -1,0 +1,53 @@
+<!doctype html><meta charset=utf8><style>body{margin:0}</style>
+<script type="importmap">{"imports":{"three":"/lib/three.module.js"}}</script>
+<script type=module>
+// A plain studio for looking at the sculpt: real materials, bones posed by hand or by the rig, free camera. Driven by meshlab.mjs.
+import * as THREE from 'three';
+import { Elk, loadShared, setSun, AMB } from '/game/js/elk-model.js';
+import { KINDS } from '/game/js/elk-kinds.js';
+import { META } from '/game/assets/elk-mesh.js';
+import { ENV } from '/game/assets/sky-env.js';
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.72;
+document.body.append(r.domElement);
+const S = new THREE.Scene(); S.background = new THREE.Color(0xa9b4b4);
+const raw = Uint8Array.from(atob(ENV.data), c => c.charCodeAt(0)), f = new Float32Array(ENV.w * ENV.h * 4);
+for (let i = 0; i < ENV.w * ENV.h; i++) { const j = (ENV.h - 1 - ((i / ENV.w) | 0)) * ENV.w + (i % ENV.w), k = 2 ** (raw[i * 4 + 3] - 128) / 255; for (let c = 0; c < 3; c++) f[j * 4 + c] = raw[i * 4 + c] * k; f[j * 4 + 3] = 1; }
+const et = new THREE.DataTexture(f, ENV.w, ENV.h, THREE.RGBAFormat, THREE.FloatType); et.mapping = THREE.EquirectangularReflectionMapping; et.magFilter = et.minFilter = THREE.LinearFilter; et.needsUpdate = true;
+S.environment = new THREE.PMREMGenerator(r).fromEquirectangular(et).texture; S.environmentIntensity = 1.35;
+AMB.uSky.value.setRGB(...ENV.skyE.map(x => x * 1.35)); AMB.uGnd.value.setRGB(0.95, 0.7, 0.38);
+const sun = new THREE.DirectionalLight(new THREE.Color().setRGB(1, 0.84, 0.64, THREE.LinearSRGBColorSpace), 6.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias = 0.02; sun.shadow.bias = -0.0004; Object.assign(sun.shadow.camera, { left: -2.2, right: 2.2, top: 2.2, bottom: -2.2 }); S.add(sun, sun.target);
+const fl = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0x8c7440, roughness: 1 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; S.add(fl);
+const cam = new THREE.PerspectiveCamera(30, 1, 0.02, 300), sh = await loadShared('/game/assets/');
+const Q = (x, y, z) => new THREE.Quaternion().setFromEuler(new THREE.Euler((x * Math.PI) / 180, (y * Math.PI) / 180, (z * Math.PI) / 180, 'YXZ'));
+let J = META.joints; const ix = Object.fromEntries(J.map((j, i) => [j[0], i]));
+window.L = {
+  THREE, S, META, ix, sh, sun,
+  make(o = {}) { if (L.e) S.remove(L.e.group); J = KINDS[o.kind || (o.cow ? 'cow' : 'bull')].meta.joints; L.e = new Elk(sh, o); L.coat = KINDS[o.kind]?.map; for (const k of ['uSoak', 'uDirt']) L.e.C?.[k]?.value.set(0, 0, 0, 0); S.add(L.e.group); return L.e; }, // a dry, clean animal
+  // every bone at rest except the ones given in degrees; helper joints follow their share of the joint they serve
+  pose(p = {}) {
+    const b = L.e.bones; J.forEach((j, i) => { const q = j[1] < 0 ? [0, 0, 0, 0, 0] : J[j[1]]; b[i].position.set(j[2] - q[2], j[3] - q[3], j[4] - q[4]); b[i].quaternion.identity(); });
+    for (const k in p) if (k in ix) { b[ix[k]].quaternion.copy(Q(...p[k])); if (p[k][3]) b[ix[k]].position.add(new THREE.Vector3(...p[k].slice(3))); }
+    for (const [i, j, k] of META.half || []) if (!(J[i][0] in p)) b[i].quaternion.identity().slerp(b[j].quaternion, k);
+  },
+  jaw: d => [d * 1.12 - 3.2 - (META.jawOpen * 180) / Math.PI, 0, 0],
+  // the point where a joint is now
+  at(n) { L.e.group.updateMatrixWorld(true); return new THREE.Vector3().setFromMatrixPosition(L.e.bones[ix[n]].matrixWorld); },
+  tiles: [],
+  async shot(to, from, { fov = 24, t = '', light = [5, 3, 2.4], clay = false, wire = false, bg } = {}) {
+    if (L.coat) await sh.coatOf?.(L.coat);
+    const e = L.e, T = new THREE.Vector3(...(to.isVector3 ? to.toArray() : to)), F = new THREE.Vector3(...from).add(T), sd = new THREE.Vector3(...light).normalize();
+    cam.fov = fov; cam.aspect = L.w / L.h; cam.position.copy(F); cam.lookAt(T); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); sun.target.position.copy(T); sun.position.copy(T).addScaledVector(sd, 6); setSun(sd.clone().transformDirection(cam.matrixWorldInverse), cam);
+    const m = e.skin.material, old = [m.map, m.normalMap], fv = e.fur.visible; if (clay || wire) { e.fur.visible = false; if (e.locks) e.locks.visible = false; }
+    S.overrideMaterial = clay ? L.clay : wire ? L.wire : null; r.setSize(L.w, L.h, false); r.render(S, cam); S.overrideMaterial = null; e.fur.visible = fv; if (e.locks) e.locks.visible = true;
+    void old; L.tiles.push([await createImageBitmap(r.domElement), t]);
+  },
+  sheet(cols) {
+    const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = L.w * cols; c.height = L.h * Math.ceil(L.tiles.length / cols);
+    L.tiles.forEach(([b, t], i) => { const X = L.w * (i % cols), Y = L.h * ((i / cols) | 0); x.drawImage(b, X, Y); x.font = '15px sans-serif'; x.strokeStyle = '#000'; x.fillStyle = '#fff'; x.lineWidth = 3; x.strokeText(t, X + 8, Y + 20); x.fillText(t, X + 8, Y + 20); });
+    L.tiles = []; return c.toDataURL('image/jpeg', 0.9);
+  },
+};
+L.clay = new THREE.MeshStandardMaterial({ color: 0xb8aea4, roughness: 0.75 }); L.wire = new THREE.MeshBasicMaterial({ color: 0x222222, wireframe: true });
+window.ready = true;
+</script>

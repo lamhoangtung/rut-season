@@ -1,0 +1,20 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#667}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/lib/three.module.js"}}</script>
+<script type=module>
+import * as THREE from 'three'; import { Elk, loadShared, setSun, AMB } from '/game/js/elk-model.js'; import { ENV } from '/game/assets/sky-env.js';
+const A = new URLSearchParams(location.search).get('a') || '/game/assets/'; const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = .72; document.body.append(r.domElement);
+const S = new THREE.Scene(); S.background = new THREE.Color(0xb9c4c4); const raw = Uint8Array.from(atob(ENV.data), c => c.charCodeAt(0)), f = new Float32Array(ENV.w * ENV.h * 4); for (let i = 0; i < ENV.w * ENV.h; i++) { const j = (ENV.h - 1 - (i / ENV.w | 0)) * ENV.w + i % ENV.w, k = 2 ** (raw[i * 4 + 3] - 128) / 255; for (let c = 0; c < 3; c++) f[j * 4 + c] = raw[i * 4 + c] * k; f[j * 4 + 3] = 1; }
+const et = new THREE.DataTexture(f, ENV.w, ENV.h, THREE.RGBAFormat, THREE.FloatType); et.mapping = THREE.EquirectangularReflectionMapping; et.magFilter = et.minFilter = THREE.LinearFilter; et.needsUpdate = true; S.environment = new THREE.PMREMGenerator(r).fromEquirectangular(et).texture; S.environmentIntensity = 1.35; AMB.uSky.value.setRGB(...ENV.skyE.map(x => x * 1.35)); AMB.uGnd.value.setRGB(.95, .70, .38);
+const sun = new THREE.DirectionalLight(new THREE.Color().setRGB(1, .84, .64, THREE.LinearSRGBColorSpace), 6.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias = .02; sun.shadow.bias = -.0004; Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); S.add(sun, sun.target);
+const fl = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: 0x8c7440, roughness: 1 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; S.add(fl); const grid = new THREE.GridHelper(400, 800, 0x5c4c28, 0x77633a); grid.position.y = .002; S.add(grid);
+const cam = new THREE.PerspectiveCamera(30, 1, .05, 300), sh = await loadShared(A); let elk;
+window.make = o => { if (elk) S.remove(elk.group); elk = new Elk(sh, o); S.add(elk.group); window.elk = elk; };
+window.step = (secs, inp, acts = {}) => { const n = Math.round(secs * 60); for (let i = 0; i < n; i++) { for (const k in acts) if (i === Math.round(k * 60)) { const r = elk.rig, a = acts[k]; a === 'die' ? r.die(1, .15) : a === 'ouch' ? r.hit(.8, -.6, .8) : a === 'lockon' ? r.lock(true) : r[a](1); } elk.update(1 / 60, inp); } };
+// sheet: cells of [advance seconds, input, {acts}] seen from a camera offset around the elk
+window.sheet = (W, H, cols, cells, cs) => {
+  const rows = Math.ceil(cells.length / cols), c = document.createElement('canvas'); c.width = W * cols; c.height = H * rows; const g = c.getContext('2d'); r.setSize(W, H, false); cam.aspect = W / H;
+  cells.forEach((q, i) => { step(q[0], q[1], q[2]); const v = { ...cs, ...(q[3] || {}) }, p = elk.rig.pos, y = v.follow === false ? 0 : elk.rig.yaw, U = new THREE.Vector3(0, 1, 0); const R = o => new THREE.Vector3(o[0], o[1], o[2]).applyAxisAngle(U, y).add(new THREE.Vector3(p.x, v.up ? p.y : 0, p.z)), sd = new THREE.Vector3(...(v.sun || [5, 3, 2.4])).normalize().applyAxisAngle(U, y); cam.fov = v.fov || 30; cam.position.copy(R(v.from)); cam.lookAt(R(v.to)); cam.updateProjectionMatrix(); sun.position.copy(p).addScaledVector(sd, 9); sun.target.position.copy(p); cam.updateMatrixWorld(); setSun(sd.transformDirection(cam.matrixWorldInverse), cam); r.render(S, cam); g.drawImage(r.domElement, (i % cols) * W, (i / cols | 0) * H); });
+  return c.toDataURL('image/jpeg', .9);
+};
+window.ready = true;
+</script>

@@ -1,0 +1,41 @@
+Wolves and grizzly: shape, coat and movement are made by the scripts in tools/ (wolf_*.py, bear_*.py). No picture was copied into them.
+These photographs were looked at for proportions, coat patterns and the order of the feet. All from Wikimedia Commons, public domain or CC0:
+
+Wolf
+  File:A single female wolf traveling on the winter groomed road (51784665337).jpg (Public domain)
+  File:Curious wolf, Yellowstone Lake (51799ef1-b24a-4a1f-ae26-1e9d1d0cdc66).jpg (Public domain)
+  File:WolfRunningInSnow.jpg (Public domain)
+  File:Wolf in Yellowstone National Park NPS15047.jpg (Public domain)
+  File:Wolf on the shore of Yellowstone Lake (32955072544).jpg (Public domain)
+  File:Yellowstone-wolf-17120-2.jpg (Public domain)
+  File:Yellowstone Delta Pack wolf (15273417887).jpg (Public domain)
+  File:Alpha female of the Canyon pack in the Lower Geyser Basin (cfc93fff-a04f-45e2-bb36-94cb339b6813).jpg (Public domain)
+  File:Alpha male, Canyon Pack (5bde7024-e305-493f-91cb-344d4585c60f).jpg (Public domain)
+  File:Black and grey wolf (female from Druid pack,-Half Black-) walking in road near Lamar River bridge (cropped).jpg (Public domain)
+  File:Loup Brun.jpg (CC0)
+  File:Loup Brun 2.jpg (CC0)
+  File:Mexican Wolf 2 yfb-edit 1.jpg (Public domain)
+  File:Mexican wolf canis lupus baileyi.jpg (Public domain)
+  File:Wolf eyes - Scott Flaherty.jpg (Public domain)
+  File:ZOO Olomouc11 Canis lupus hudsonicus.JPG (Public domain)
+
+Movement (E. Muybridge, Animal Locomotion, 1887)
+  File:Animal locomotion. Plate 514 (Boston Public Library).jpg (Public domain)
+  File:Animal locomotion. Plate 706 (Boston Public Library).jpg (Public domain)
+  File:Animal locomotion. Plate 708 (Boston Public Library).jpg (Public domain)
+  File:Animal locomotion. Plate 709 (Boston Public Library).jpg (Public domain)
+
+Grizzly
+  File:A grizzly bear shuffles along the edge of the Noatak River in September, looking for one of the many salmon carcasses that wash (391fcfe9-1dd8-b71c-07f9-e21e1f0a0428).jpg (Public domain)
+  File:File-Grizzly bear at elk carcass near Geode Creek;-Jim Peaco;-December 22, 2008-Catalog 18625d;-Original RD7Y5508 (74995252-3e17-4567-b4ec-c33a4de6edc8).jpg (Public domain)
+  File:File-Grizzly bear north of Obsidian Cliff;-Jim Peaco;-May 2014--Catalog 19336d;-Original IMG 0726 (36a49d5e-796e-48f4-99c1-ed5e9133b2de).jpg (Public domain)
+  File:File-Grizzly bear on bison carcass near Yellowstone Lake;-Jim Peaco;-April, 2013;-Catalog 19070d;-Original IMG 9750 (f4159189-1dd8-b71b-0b1c-1be16a6cc3c7).jpg (Public domain)
+  File:File-Grizzly cubs near Fishing Bridge;-Jim Peaco;-May 2015;-Catalog 20092d;-Original IMG 0561 (f47732bd-1dd8-b71b-0b5e-c7e94e2d73bf).jpg (Public domain)
+  File:Grizzly bear on a bison carcass (90be8e4c-d7a6-441f-9aa5-5f0d1a9bcf96).jpg (Public domain)
+  File:Grizzly sow and cub (f34d2baa-1dd8-b71b-0bfb-7d97966a1b16).jpg (Public domain)
+  File:Grizzly sow and cub (f45a0261-1dd8-b71b-0b18-c2da1978a5e9).jpg (Public domain)
+  File:Fat Bear Week 2021 (51529823138).jpg (Public domain)
+  File:2019 Fat Bear Week (48839821786).jpg (Public domain)
+  File:2019 Fat Bear Week (48839839416).jpg (Public domain)
+  File:Kodiak Bear standing on hind legs, USFWS 11394.jpg (Public domain)
+  File:Grizzly Bear Yellowstone.jpg (Public domain)

@@ -1,0 +1,6 @@
+node_modules/
+out/
+tests/_elk.glb
+__pycache__/
+*.so
+.DS_Store

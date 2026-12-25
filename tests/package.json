@@ -1,0 +1,7 @@
+{
+  "name": "rut-season-tests",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "./all.sh 4" },
+  "devDependencies": { "playwright-core": "1.66.1", "three": "0.170.0" }
+}

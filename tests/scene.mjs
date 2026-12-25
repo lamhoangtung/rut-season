@@ -1,0 +1,10 @@
+// node --no-warnings --import ./three-hook.mjs scene.mjs <out.png> <scene> [frames 12] [step s .12] [yaw 1.57] [dist 5.5] [from s 2]: moments of a movement, seen by a camera that goes along
+import { rig, run, seed, hills } from './rig.mjs'; import { Sheet, elk } from './draw.mjs';
+const [, , out, name, n = 12, step = .12, yaw = 1.57, dist = 5.5, from = 2, up = .1] = process.argv; seed(3);
+const go = v => () => ({ dir: 0, speed: v });
+const S = {
+  side: { inp: () => ({ dir: Math.PI / 2, speed: 1, face: 0 }) }, back: { inp: () => ({ dir: Math.PI, speed: .9, face: 0 }) }, turn: { inp: t => ({ dir: t < 2 ? 0 : 2.8, speed: 0 }) }, start: { inp: t => ({ dir: 0, speed: t < 2 ? 0 : 1.7 }) }, dash: { inp: t => ({ dir: 0, speed: t < 2 ? 0 : 10.8 }) },
+  stop: { inp: t => ({ dir: 0, speed: t < 2 ? 1.7 : 0 }) }, brake: { inp: t => ({ dir: 0, speed: t < 2 ? 10 : 0 }) }, circle: { inp: t => ({ dir: t * .8, speed: 1.7 }) }, bend: { inp: t => ({ dir: t * 1.1, speed: 9 }) }, slow: { inp: go(.6) }, walk: { inp: go(1.7) }, trot: { inp: go(4.6) }, run: { inp: go(10.8) }, up: { inp: go(1.7) }, t2g: { inp: t => ({ dir: 0, speed: t < 2 ? 4.6 : 10.8 }) }, w2t: { inp: t => ({ dir: 0, speed: t < 2 ? 1.7 : 4.6 }) }, g2w: { inp: t => ({ dir: 0, speed: t < 2 ? 10.8 : 1.7 }) },
+  limpF: { inp: go(1.4), set: r => { r.hurt.lf = .9; } }, limpH: { inp: go(1.4), set: r => { r.hurt.lh = .9; } }, limpT: { inp: go(4), set: r => { r.hurt.lf = .6; } }, tired: { inp: go(1.7), set: r => { r.vigor = .1; } }, wade: { inp: go(1.4), set: r => { r.wade = .45; } }, spent: { inp: go(0), set: r => { r.vigor = 0; } },
+}[name]; if (!S) { console.log('scenes: see the file'); process.exit(1); }
+const r = rig(name === 'up' ? { ground: (x, z) => .28 * z } : {}); S.set?.(r); let t = 0; const adv = s => run(r, s, () => S.inp(t += 1 / 120), null, 120); adv(+from); const s = new Sheet(n > 12 ? 5 : 4, 420, 320); for (let i = 0; i < +n; i++) { s.shot([elk(r)], { at: [r.pos.x, r.pos.y + 1, r.pos.z + .1], dist: +dist, yaw: +yaw + r.yaw, up: +up, fov: 34, label: t.toFixed(2) + ' ' + r.gait.kind }); adv(+step); } s.save(out);

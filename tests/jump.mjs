@@ -1,0 +1,2 @@
+// node --no-warnings --import ./three-hook.mjs jump.mjs <out.png> <speed>: twelve moments of a jump
+import { rig, run, seed } from './rig.mjs'; import { Sheet, elk } from './draw.mjs'; const [, , out, v = 9] = process.argv; seed(3); const r = rig(); run(r, 3, { dir: 0, speed: +v }); r.jump(); const s = new Sheet(4, 460, 340); for (let i = 0; i < 16; i++) { s.shot([elk(r)], { at: [r.pos.x, 1.1, r.pos.z + .1], dist: 5.6, yaw: 1.57, up: .1, fov: 38, label: (i * .085).toFixed(2) + ' ' + (r.mode || '') }); run(r, .085, { dir: 0, speed: +v }, null, 240); } s.save(out);

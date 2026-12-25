@@ -1,0 +1,10 @@
+Where the pictures of the meadow come from. Everything here is public domain or CC0.
+
+ring, ring_a      Real mountains: elevation from USGS 3DEP (by way of the AWS terrain tiles) and aerial pictures from USGS The National Map,
+                  both public domain. Seen from Jackson Hole (43.7145 N 110.7298 W, 43.8637 N 110.7106 W) and Rocky Mountain National Park
+                  (40.3753 N 105.5031 W). Foothills and forests in front are grown by tools/ring.c.
+sky, clouds       Poly Haven, CC0: Rolling Hills, Overcast Soil (pure sky), Sunflowers (pure sky). Put together by tools/sky2.py.
+trees, plants     Grown and rendered by tools/forest.py, packed by tools/forest_atlas.py. The last two rows of trees show Poly Haven's
+                  Fir Tree 01, CC0.
+pebble, mud       Poly Haven, CC0: Ganges River Pebbles, Brown Mud 03.
+props-far           The Poly Haven stones and logs (CC0) of assets/props.js with fewer triangles. Made by tools/props_far.py, packed by tools/pack-props.mjs.

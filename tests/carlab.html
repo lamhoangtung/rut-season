@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0}</style>
+<script type="importmap">{"imports":{"three":"/lib/three.module.js","three/addons/":"/jsm/"}}</script>
+<script type="module">
+// a car on bare ground in the light of the meadow, without the meadow: loads in a second or two
+import * as THREE from 'three';
+import * as L from '/game/js/light.js';
+import { CarModel } from '/game/js/car-model.js';
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = L.EXPOSURE;
+document.body.append(R.domElement);
+const S = new THREE.Scene(), C = new THREE.PerspectiveCamera(40, 1.6, 0.1, 900);
+S.fog = new THREE.FogExp2(0x9aa4aa, L.FOG); S.environment = L.environment(R); S.environmentIntensity = L.SKY_POWER;
+const sun = new THREE.DirectionalLight(L.SUN_COLOR, L.SUN_POWER); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 6, bottom: -6, near: 1, far: 90 }); sun.shadow.bias = -0.00025; sun.shadow.normalBias = 0.012; sun.shadow.radius = 2.2;
+sun.position.copy(L.SUN).multiplyScalar(45); S.add(sun, sun.target, new THREE.HemisphereLight(0x000000, new THREE.Color().setRGB(1, 0.7, 0.34, THREE.LinearSRGBColorSpace), 1.5));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(0.3, 0.215, 0.115, THREE.LinearSRGBColorSpace), roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; S.add(ground);
+const tex = await new THREE.TextureLoader().loadAsync('/game/assets/sky.jpg').catch(() => null); if (tex) { tex.mapping = THREE.EquirectangularReflectionMapping; tex.colorSpace = THREE.SRGBColorSpace; S.background = tex; }
+window.lab = { THREE, S, C, R, L, cars: {}, async car(n, v) { const f = await import(`/game/assets/cars/${n}.js`), c = (this.cars[n] ??= await CarModel.load(f)); for (const o of Object.values(this.cars)) S.remove(o.group); S.add(c.group); if (v !== undefined && f.META.variants) c.dress(f.META.variants[v]); return c; },
+  shot(w, h, yaw, dist, up, look, fov) { R.setSize(w, h); C.aspect = w / h; C.fov = fov; C.position.set(look[0] + Math.sin(yaw) * dist, look[1] + up, look[2] + Math.cos(yaw) * dist); C.lookAt(...look); C.updateProjectionMatrix(); C.updateMatrixWorld(); R.render(S, C); return R.domElement; } };
+window.ready = true;
+</script>

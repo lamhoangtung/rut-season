@@ -1,0 +1,4 @@
+// node cdn.mjs: the page exactly as published, scripts from the real CDN; lists every request and any failure
+import { serve, open } from './serve.mjs'; const s = await serve(); const { b, p } = await open('about:blank', { width: 640, height: 360 }); const bad = [], ext = new Set, own = new Set;
+p.on('requestfailed', r => bad.push(r.url())); p.on('response', r => { if (r.status() >= 400) bad.push(r.status() + ' ' + r.url()); const u = new URL(r.url()); u.hostname === '127.0.0.1' ? own.add(u.pathname) : ext.add(u.hostname + u.pathname); });
+await p.goto(`http://127.0.0.1:${s.port}/game/index.html?test=1`); await p.waitForFunction('window.__game?.ready', null, { timeout: 90000 }); console.log('ready; own', own.size, 'external', [...ext].join(' '), 'failed', JSON.stringify(bad)); await b.close(); s.close();

@@ -1,0 +1,13 @@
+// Did a change to the rig's code change its motion? Prints one number per scene, made from every joint in every tick.
+//   LANE=sound BASE=<folder with the old game> node --no-warnings --import ./three-hook.mjs rigsame.mjs > a ; the same with the new folder > b ; diff a b
+import { rig, seed, flat, hills } from './rig.mjs';
+const F = new Float64Array(1), B = new Uint32Array(F.buffer); let h = 0;
+const eat = x => { F[0] = x; h = Math.imul(h ^ B[0], 16777619); h = Math.imul(h ^ B[1], 2166136261 | 1); };
+const see = r => { for (const p of r.P) eat(p.x), eat(p.y), eat(p.z); for (const q of r.local) eat(q.x), eat(q.y), eat(q.z), eat(q.w); for (const L of r.legs) eat(L.T.y), eat(L.F), eat(L.beta); };
+const S = { stand: () => {}, walk: (r, t, i) => { i.dir = 0; i.speed = 1.5; }, turn: (r, t, i) => { i.dir = t * .7; i.speed = 1 + 4 * Math.abs(Math.sin(t * .4)); }, back: (r, t, i) => { i.dir = Math.PI; i.speed = 1.2; i.face = 0; }, side: (r, t, i) => { i.dir = Math.PI / 2; i.speed = 1.2; i.face = 0; },
+  gallop: (r, t, i) => { i.dir = Math.sin(t * .5); i.speed = 12; }, jump: (r, t, i, n) => { i.dir = 0; i.speed = t < 6 ? 9 : 0; if (n % 150 === 100) r.jump(); }, stops: (r, t, i) => { i.dir = Math.floor(t / 2); i.speed = Math.floor(t) % 3 * 4; },
+  lame: (r, t, i, n) => { if (!n) Object.assign(r.hurt, { lf: .7, rh: .4, neck: .5 }), (r.vigor = .4); i.dir = .3; i.speed = t < 6 ? 2 : 9; }, wade: (r, t, i) => { r.wade = .4; i.dir = 0; i.speed = 3; },
+  hits: (r, t, i, n) => { i.dir = 0; i.speed = 2; if (n % 90 === 60) r.knock(Math.sin(n), Math.cos(n), .8, n % 180 > 90); if (n % 110 === 70) r.attack(); if (n % 170 === 120) r.dodge(1); }, die: (r, t, i, n) => { i.dir = 0; i.speed = 5; if (n === 200) r.die(1, .3); }, shift: (r, t, i, n) => { i.dir = 0; i.speed = 3; if (n % 40 === 7) r.shift(.03, -.02), see(r); } };
+for (const a of ['graze', 'drink', 'lie', 'sleep', 'shake', 'scratch', 'rub', 'paw', 'wallow', 'nuzzle', 'rise', 'bugle']) S['act ' + a] = (r, t, i, n) => { if (n === 30) r.act(a, a === 'nuzzle' ? { x: .4, y: 1, z: 1.65 } : {}); if (n === 420) r.stopAct(); if (n > 500) i.dir = 1, i.speed = 3; };
+const only = process.argv.slice(2);
+for (const [name, f] of Object.entries(S)) for (const g of [flat, hills]) for (const hz of [60, 120]) { if (only.length && !only.some(o => name.includes(o))) continue; seed(5); h = 7; const r = rig({ ground: g, cow: hz === 120 }); const i = { dir: null, speed: 0 }; let bad = 0; try { for (let n = 0; n < 10 * hz; n++) { i.dir = null; i.speed = 0; delete i.face; f(r, n / hz, i, n); r.update(1 / hz, i); see(r); r.events.length = 0; if (!(Math.abs(r.P[3].y) < 1e4)) bad++; } } catch (e) { bad = e.message; } console.log(name, g === flat ? 'flat' : 'hills', hz, (h >>> 0).toString(16), bad); }

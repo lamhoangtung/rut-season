@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rut season</title>
+<meta name="claude:search" content="Rut season is a third-person 3D game in which you play a wild bull elk through one year, from the first frost to the calves in June. Graze, drink, rest and heal, bugle, lock antlers with a young bull, a scarred bull and the herd bull, court a cow, hold a harem, hide in the fog with a hurt leg, dig for grass in the snow and stay clear of wolves, a bear and cars. Eleven short chapters with saved progress, three difficulty levels and free roam with daily tasks. Keyboard and mouse, touch or gamepad. Also known as an elk simulator or animal game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@500;800&display=swap">
+<style>
+:root{color-scheme:dark;--sign:#4a2c1b;--edge:#2e1a0f;--cream:#f6e7c6;--aspen:#f2b632;--blood:#c4452f;--ink:#2b1708;--l:max(16px,env(safe-area-inset-left));--r:max(16px,env(safe-area-inset-right));--t:max(12px,env(safe-area-inset-top));--b:max(16px,env(safe-area-inset-bottom))}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#8d9a94;color:var(--cream);font:500 16px/1.4 "National Park","Trebuchet MS",sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
+#view,#view canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#view::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(20,12,6,.42) 115%)}
+button,input{font:inherit;color:inherit}
+button{border:0;cursor:pointer;touch-action:none}
+:focus-visible,.padded button:focus,.padded input:focus{outline:3px solid var(--aspen);outline-offset:3px}.main:focus-visible,.padded .main:focus{outline-color:var(--cream)}
+h1,h2,h3{margin:0;font-weight:800;line-height:1.08;text-wrap:balance}
+p{margin:0}
+/* a board of the park: heavy where the game stands still, light while it runs */
+.sign{background:var(--sign);border:3px solid var(--edge);box-shadow:inset 0 0 0 2px rgba(246,231,198,.16),0 10px 30px rgba(20,10,4,.45);border-radius:10px 14px 9px 15px}
+.slat{background:rgba(56,32,19,.8);border:1px solid rgba(246,231,198,.16);border-radius:7px 9px 6px 10px}
+kbd,.key{display:inline-block;padding:0 7px;margin-inline:1px;border-radius:5px;background:var(--cream);color:var(--ink);font:800 15px/1.45 "National Park","Trebuchet MS",sans-serif;white-space:nowrap}
+.main{width:100%;min-height:52px;padding:8px 18px;border-radius:8px;background:var(--aspen);color:var(--ink);font-weight:800;font-size:19px;line-height:1.2}
+.main small{display:block;font-size:14px;font-weight:500}
+.plain small{display:block;font-size:14px;font-weight:500}
+.plain{min-height:46px;padding:8px 14px;border-radius:8px;background:rgba(246,231,198,.12);font-weight:800;line-height:1.2}
+@media(hover:hover){.main:hover{background:#ffc64a}.plain:hover{background:rgba(246,231,198,.2)}}
+
+/* title */
+#title{position:fixed;left:max(5vw,var(--l));bottom:max(6vh,var(--b));width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 24px);overflow:auto;touch-action:pan-y;padding:22px 24px 24px;transition:opacity .5s,transform .5s,visibility 0s .5s}
+#title h1{font-size:clamp(38px,8vw,52px);margin-bottom:6px}
+#title p{margin-bottom:16px;font-size:17px;max-width:36ch}
+.play #title{opacity:0;transform:translateY(24px);pointer-events:none;visibility:hidden}
+#start{display:none;grid-template-columns:1fr 1fr;gap:10px}#start .main,#start fieldset{grid-column:1/-1}.ready #start{display:grid}.ready #wait{display:none}#new[hidden]+#free{grid-column:1/-1}
+#wait{height:54px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+#track{height:8px;border-radius:4px;background:var(--edge);overflow:hidden}#bar{height:100%;width:8%;background:var(--aspen);transition:width .3s}
+fieldset{margin:4px 0 0;padding:0;border:0;display:flex;align-items:center;gap:12px}
+legend{float:left;padding:0;font-size:15px}
+.pick{flex:1;display:flex;border-radius:8px;background:var(--edge);padding:3px}
+.pick button{flex:1;min-height:44px;padding:0 6px;border-radius:6px;background:none;font-size:15px}
+.pick [aria-pressed=true]{background:var(--cream);color:var(--ink);font-weight:800}
+
+/* while playing */
+#hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .5s}
+.play #hud{opacity:1}#hud button{pointer-events:none}.play #hud button{pointer-events:auto}
+.film #hud,.down #hud,.photo #hud,.menu #hud{opacity:0}.film #hud button,.down #hud button,.photo #hud button,.menu #hud button{pointer-events:none;visibility:hidden}
+#top{position:absolute;left:var(--l);right:calc(var(--r) + 56px);top:var(--t);display:flex;flex-direction:column;align-items:center;gap:8px;padding-left:56px}
+#compass{position:relative;width:min(400px,100%);height:28px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);background:rgba(46,26,15,.42);border-radius:6px}
+#compass b,#compass i{position:absolute;left:50%;top:0;will-change:transform}
+#compass b{width:28px;margin-left:-14px;text-align:center;font-size:14px;line-height:28px;font-weight:800;opacity:.85}
+#compass i{width:22px;height:28px;margin-left:-11px;display:grid;place-items:center}
+/* the marks on the strip, and once more with their names on the pause board */
+#compass i::before,#marks i::before{content:"";display:block}
+:is(#compass,#marks) .goal::before{width:12px;height:12px;background:var(--aspen);transform:rotate(45deg);box-shadow:0 0 0 2px var(--edge)}
+:is(#compass,#marks) .water::before{width:10px;height:10px;background:#8fc7e6;border-radius:0 50% 50% 50%;transform:rotate(45deg)}
+:is(#compass,#marks) .cow::before{width:7px;height:7px;background:var(--cream);border-radius:50%}
+:is(#compass,#marks) .mine::before{width:9px;height:9px;background:var(--aspen);border-radius:50%}
+:is(#compass,#marks) .bull::before{border:6px solid transparent;border-top:11px solid #e2573c;margin-top:6px}
+:is(#compass,#marks) .call::before{width:12px;height:12px;border:2px solid var(--cream);border-radius:50%}
+#goal{max-width:100%;display:flex;align-items:baseline;gap:10px;padding:5px 14px 6px;font-weight:800;font-size:16px;line-height:1.3;text-align:center;position:relative;overflow:hidden}
+#goal span:empty{display:none}#aim{text-wrap:balance}#far,#count{flex:none;font-size:14px;white-space:nowrap;color:var(--aspen)}
+#goal i{position:absolute;left:0;right:0;bottom:0;height:3px;transform-origin:0 50%;transform:scaleX(var(--v,0));background:var(--aspen)}#goal i#risk{top:0;bottom:auto;background:#e2573c}
+.fight #goal{display:none}
+.ping{animation:ping .9s ease-out}@keyframes ping{0%{background:var(--aspen);color:var(--ink)}}
+#foe{width:min(300px,100%);padding:5px 14px 9px;font-weight:800;font-size:15px;display:none}.fight #foe{display:block}
+#foe div{display:flex;justify-content:space-between;gap:10px}#mood{font-weight:500}
+.bar{display:block;height:6px;margin-top:4px;border-radius:3px;background:linear-gradient(var(--c),var(--c)) 0/calc(var(--v,1)*100%) 100% no-repeat rgba(20,10,5,.75)}
+.bar.thin{height:4px}#hp,#foehp{--c:var(--blood)}#stam,#foest{--c:var(--aspen)}
+#stam::after{content:"";display:block;height:100%;width:2px;margin-left:calc(var(--cap,1)*100% - 2px);background:var(--cream);opacity:calc((1 - var(--cap,1))*9)}
+#foest.low,#stam.low{--c:#e9dcc0}
+#menu{position:absolute;right:var(--r);top:var(--t);width:44px;height:44px;display:grid;place-items:center;font-size:0}
+#menu::before{content:"";width:14px;height:16px;border-inline:5px solid var(--cream)}
+#me{position:absolute;left:var(--l);bottom:var(--b);display:flex;align-items:center;gap:10px;padding:6px 14px 7px 8px;transition:opacity .8s}
+#me.quiet{opacity:0}
+#elk{width:58px;height:51px;fill:var(--cream);overflow:visible}#elk circle{fill:#d3341c;opacity:0;transition:opacity .4s}
+#me .bars{width:112px}
+#small{position:absolute;left:0;bottom:calc(100% + 8px);display:flex;gap:8px}
+#small span{display:flex;align-items:center;gap:6px;height:32px;padding:0 9px;font-weight:800;font-size:15px;transition:opacity .6s}#small span.off{display:none}#small span{white-space:nowrap}
+#small svg{width:18px;height:20px;overflow:visible}#small .low{background:rgba(120,30,14,.86)}
+#small rect{fill:var(--cream);opacity:.28}#small rect+rect{opacity:1;transform-origin:0 100%;transform:scaleY(var(--v,1));transform-box:fill-box}
+#words{position:absolute;left:50%;bottom:calc(var(--b) + 66px);transform:translateX(-50%);width:max-content;max-width:min(480px,calc(100vw - 32px));display:flex;flex-direction:column;align-items:center;gap:8px}
+#words>div{padding:8px 16px;font-size:16px;line-height:1.45;text-align:center;text-wrap:balance;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}#words>div:empty{padding:0;border:0}#words .on{opacity:1;transform:none}
+#note{font-weight:800}
+#use{position:absolute;left:50%;bottom:var(--b);transform:translateX(-50%);min-height:46px;padding:6px 18px 6px 10px;font-weight:800;font-size:17px;white-space:nowrap;transition:opacity .2s}
+#use.off{opacity:0;visibility:hidden}
+#tell{position:absolute;left:0;top:0;padding:2px 10px;font-weight:800;font-size:16px;white-space:nowrap;will-change:transform;opacity:0}#tell.on{opacity:1}#tell i{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--aspen);transform-origin:0 50%;transform:scaleX(var(--v,0))}#tell.soon{background:#8f2a18}#tell.hot{background:var(--aspen);color:var(--ink)}#tell.hot i{background:var(--ink)}
+#beat{position:absolute;left:50%;bottom:calc(var(--b) + 116px);width:min(300px,calc(100vw - 96px));height:18px;margin-left:calc(min(300px,100vw - 96px)/-2);opacity:0;transition:opacity .15s}#beat.on{opacity:1}
+#beat u,#beat s,#beat em{position:absolute;top:0;bottom:0;border-radius:4px}#beat u{background:rgba(242,182,50,.4);border:2px solid var(--aspen)}#beat s{width:5px;margin-left:-2px;background:var(--cream)}#beat em{top:auto;bottom:-9px;height:5px;left:50%;width:50%;transform-origin:0 50%;background:var(--aspen)}
+body.locked #hint{opacity:0;transition:none}
+#beat.hit u{background:var(--aspen)}#beat b{position:absolute;top:50%;margin-top:-11px;border:11px solid transparent;display:none}#beat.left b{display:block;right:calc(100% + 10px);border-right-color:var(--aspen);border-left:0}#beat.right b{display:block;left:calc(100% + 10px);border-left-color:var(--aspen);border-right:0}
+#hurt,#faint{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(120,18,8,.62) 115%)}#faint{background:radial-gradient(ellipse at 50% 50%,transparent 38%,rgba(58,8,3,.72) 112%);transition:opacity .5s}
+#hurt.on{animation:hurt .7s ease-out}@keyframes hurt{0%{opacity:1}to{opacity:0}}
+/* thumbs */
+#pad{position:absolute;right:var(--r);bottom:var(--b);width:200px;height:206px;display:none}
+#pad button{position:absolute;border-radius:50%;width:74px;height:74px;font-weight:800;font-size:15px;line-height:1.1;padding:4px;background:rgba(56,32,19,.74);border:1px solid rgba(246,231,198,.3)}
+#pad button:active,#pad .held{background:var(--aspen);color:var(--ink)}
+#pad [data-act=attack]{right:0;bottom:0;width:98px;height:98px;font-size:18px}#pad [data-act=jump]{right:108px;bottom:-4px}#pad [data-act=brace],#pad [data-act=bugle]{right:88px;bottom:78px}#pad #touse{right:4px;bottom:108px;width:84px;height:84px;background:var(--aspen);color:var(--ink)}
+#pad [data-act=brace]{display:none}.fight #pad [data-act=brace],.close #pad [data-act=brace]{display:block}.fight #pad [data-act=bugle],.close #pad [data-act=bugle]{display:none}
+#stick{position:absolute;width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;border:2px solid rgba(246,231,198,.5);background:rgba(46,26,15,.24);opacity:0;transition:opacity .15s}
+#nub{position:absolute;inset:37px;border-radius:50%;background:var(--cream);opacity:.9}
+#stick span{display:none;position:absolute;left:0;bottom:calc(100% + 8px);width:166px;padding:4px 8px;font-size:15px;font-weight:800;line-height:1.25}
+#stick.wait{left:calc(var(--l) + 62px);top:calc(100% - var(--b) - 62px);opacity:.85;border-color:var(--cream);background:rgba(46,26,15,.5)}#stick.wait span{display:block}
+@media(pointer:coarse){
+  #pad{display:block}#use{display:none}
+  #me{bottom:auto;top:calc(var(--t) + 40px);padding:4px 12px 6px 6px}#elk{width:46px;height:41px}#me .bars{width:84px}#small{bottom:auto;top:calc(100% + 6px)}
+  #words{bottom:auto;top:calc(var(--t) + 82px)}#top{padding-left:0}#beat{bottom:calc(var(--b) + 226px)}
+}
+@media(pointer:coarse) and (orientation:portrait){#top{right:calc(var(--r) + 52px);align-items:flex-start}#compass{width:100%}#goal{margin:10px -52px 0 0;max-width:calc(100% + 52px)}#foe{width:min(230px,100%)}#me{top:calc(var(--t) + 104px)}#words{top:calc(var(--t) + 206px)}}
+@media(pointer:coarse) and (max-height:480px){#me{top:var(--t)}#top{left:200px;right:200px}#words{top:auto;bottom:var(--b);max-width:calc(100vw - 440px)}#words>div:not(.on){position:absolute;visibility:hidden}#beat{bottom:calc(var(--b) + 64px);width:min(300px,calc(100vw - 440px));margin-left:calc(min(300px,100vw - 440px)/-2)}#small{max-width:176px;flex-wrap:wrap}}
+
+/* film */
+#card{position:fixed;left:max(6vw,var(--l));right:max(6vw,var(--r));bottom:max(13vh,88px);pointer-events:none;opacity:0;transition:opacity .9s;text-shadow:0 1px 3px rgba(20,10,4,.8),0 0 26px rgba(20,10,4,.7)}
+#card.on{opacity:1}#card h2{font-size:clamp(34px,6.4vw,64px)}#card p{margin-top:8px;font-size:clamp(17px,2vw,21px);max-width:44ch;text-wrap:pretty}#card div{font-size:15px;font-weight:800;color:var(--aspen)}
+#lid{position:fixed;inset:0;pointer-events:none}#lid::before,#lid::after{content:"";position:absolute;left:0;right:0;height:0;background:#0d0805;transition:height .7s}#lid::before{top:0}#lid::after{bottom:0}.film #lid::before,.film #lid::after{height:7.5vh}
+#skip{position:fixed;right:var(--r);bottom:max(1.2vh,env(safe-area-inset-bottom));min-width:64px;min-height:44px;padding:0 14px;background:none;font-weight:800;font-size:15px;text-shadow:0 1px 3px #000;opacity:0;visibility:hidden;transition:opacity .4s .6s}.film #skip{opacity:.85;visibility:visible}
+#fade{position:fixed;inset:0;background:#0d0805;opacity:0;pointer-events:none}
+
+/* boards that stop the game */
+.board{position:fixed;inset:0;display:none;place-items:center;padding:var(--t) var(--r) var(--b) var(--l);background:rgba(20,11,6,.42)}
+.board.on{display:grid}.board>div{width:min(760px,100%);max-height:100%;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;padding:22px 24px 24px}
+.board h2{font-size:32px;margin-bottom:4px}.board h3{font-size:17px;margin:20px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px}.row>*{flex:1 1 150px}.row .main{flex-basis:200px}
+.two{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:baseline;font-size:15px}dt{white-space:nowrap}dd{margin:0}
+#marks{grid-template-columns:22px 1fr 22px 1fr;gap:7px 10px;align-items:center}#marks .bull::before{margin-top:5px}#marks dt{display:grid;place-items:center;height:20px}#marks i{display:grid;place-items:center}#marks .bar{width:22px;height:7px;margin:0}#marks .hp{--c:var(--blood)}#marks .stam{--c:var(--aspen)}#marks svg{width:16px;height:18px;fill:var(--cream);display:block}
+.set{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:46px;width:100%;padding:0;background:none;text-align:left}
+.set b{min-width:52px;padding:5px 10px;border-radius:7px;background:var(--edge);text-align:center;font-weight:800;font-size:15px}.set[aria-pressed=true] b{background:var(--aspen);color:var(--ink)}
+input[type=range]{flex:0 1 170px;height:44px;accent-color:var(--aspen)}
+#sums{font-size:17px;gap:4px 18px;margin:14px 0 18px;grid-template-columns:auto minmax(0,1fr)}#sums dd{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}#sums dt,#sums dd{padding-bottom:4px;border-bottom:1px solid rgba(246,231,198,.14)}
+#down{position:fixed;left:50%;bottom:max(20px,var(--b));width:min(400px,calc(100vw - 32px));padding:14px 20px 18px;transform:translate(-50%,20px);opacity:0;visibility:hidden}
+#down h2{font-size:28px;margin-bottom:4px}#down p{margin-bottom:12px;text-wrap:pretty}
+.down #down{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .5s 1.6s,transform .5s 1.6s,visibility 0s 1.6s}
+#shot{position:fixed;left:50%;bottom:var(--b);transform:translateX(-50%);display:none;transition:opacity .6s}.photo #shot{display:block}.photo.still #shot{opacity:0}#shot button{min-height:46px;padding:0 18px;font-weight:800;white-space:nowrap}
+@media(max-width:560px){.two{grid-template-columns:1fr}.board>div{padding:18px 16px 20px}#title{padding:18px 18px 20px}#title{left:16px;bottom:max(16px,var(--b))}}
+@media(max-height:480px){#title{padding:12px 18px 14px;width:min(400px,46vw);bottom:12px}#title h1{font-size:34px}#title p{margin-bottom:8px;font-size:15px;max-width:none}#start .main{min-height:46px}#card h2{font-size:38px}#card{bottom:52px}
+#sums{font-size:15px;margin:10px 0 14px;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}#sums dt:nth-of-type(even){padding-left:6px}
+#down{display:grid;grid-template-columns:1fr auto;column-gap:20px;align-items:center;width:min(520px,calc(100vw - 32px));padding:10px 12px 10px 18px}#down h2{font-size:22px;align-self:end}#down p{margin:0;font-size:15px;align-self:start}#down button{grid-column:2;grid-row:1/3;width:auto;padding-inline:26px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}#hurt.on{animation-duration:.01s}.ping{animation:none}}
+.calm *{transition-duration:.01s!important}.calm .ping{animation:none}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="hud">
+  <div id="faint"></div><div id="hurt"></div>
+  <div id="top">
+    <div id="compass" aria-hidden="true"></div>
+    <div id="goal" class="slat" role="status"><i id="risk"></i><span id="aim"></span><span id="count"></span><span id="far"></span><i id="part"></i></div>
+    <div id="foe" class="slat"><div><span id="foename"></span><span id="mood"></span></div><span id="foehp" class="bar"></span><span id="foest" class="bar thin"></span></div>
+  </div>
+  <button id="menu" class="slat" data-act="pause" aria-label="Pause">Pause</button>
+  <div id="me" class="slat">
+    <svg id="elk" viewBox="0 0 165 145" aria-hidden="true"><clipPath id="skin"><path d="M109 5L111 11.5L111.5 22L115.5 24L117 23.5L120 17L121 11L123 9.5L122.5 19.5L120 26L120 29.5L124 39.5L126 36L126.5 30.5L128 31.5L129 30L128.5 38L127 42L125.5 43L125.5 44.5L128 50.5L133 56L135.5 57.5L137.5 57.5L142.5 55.5L148.5 49.5L149.5 44L151 44L151 45L148.5 53L145.5 56.5L139.5 60L144 60.5L149.5 59L153.5 57L157 53L158 53L156 57L151.5 60.5L144.5 63L140.5 63L140 64L155.5 72.5L158 75L158.5 78.5L157 80.5L155 80.5L154 82L148.5 81L135.5 81L132.5 82.5L120 95.5L114 99.5L114.5 103.5L112.5 108L110 110.5L105 111L105.5 118L106.5 119L106 124.5L107 133.5L108 137L112 141L111.5 142L106 142L106.5 138.5L105 137.5L104 139L101 123.5L101 119L96.5 110.5L88.5 112L88 118L86 120L82 129L82 131.5L80.5 133L80.5 139L79 139L76.5 137L76 134.5L78.5 133.5L78.5 132.5L76.5 132.5L76.5 131.5L78 130.5L80 122L82 116.5L83 116L82.5 112.5L77 112L51 108.5L49.5 110.5L43.5 113L39 117.5L39 122L42.5 132.5L44 134.5L44 137L47 140.5L47 142L42 142L42 138L39.5 138L40 135.5L39 135L34 121.5L31 117L31 115.5L33 114.5L33.5 112.5L30.5 112L25 113L23.5 115.5L23 131L21.5 132.5L21 138.5L19.5 138.5L16.5 135L17 133.5L19.5 133L19 131.5L17.5 132L19 130.5L18 108L21 107.5L26.5 104L27 100.5L24.5 91.5L22 87.5L21.5 84L20.5 83L18.5 83L18 81.5L23 73L37 67.5L71.5 67.5L82.5 66L96 61L109 62.5L114 62.5L116 61.5L131 61.5L131.5 60L126 55.5L122.5 50.5L116 32.5L112 27L107.5 25.5L96 25.5L88 27.5L81.5 27L96.5 23L97 13L98.5 14L100.5 22L105.5 22L106 19.5L107.5 19.5L108.5 15L108.5 9L107.5 5.5L108.5 6Z"/></clipPath><path d="M109 5L111 11.5L111.5 22L115.5 24L117 23.5L120 17L121 11L123 9.5L122.5 19.5L120 26L120 29.5L124 39.5L126 36L126.5 30.5L128 31.5L129 30L128.5 38L127 42L125.5 43L125.5 44.5L128 50.5L133 56L135.5 57.5L137.5 57.5L142.5 55.5L148.5 49.5L149.5 44L151 44L151 45L148.5 53L145.5 56.5L139.5 60L144 60.5L149.5 59L153.5 57L157 53L158 53L156 57L151.5 60.5L144.5 63L140.5 63L140 64L155.5 72.5L158 75L158.5 78.5L157 80.5L155 80.5L154 82L148.5 81L135.5 81L132.5 82.5L120 95.5L114 99.5L114.5 103.5L112.5 108L110 110.5L105 111L105.5 118L106.5 119L106 124.5L107 133.5L108 137L112 141L111.5 142L106 142L106.5 138.5L105 137.5L104 139L101 123.5L101 119L96.5 110.5L88.5 112L88 118L86 120L82 129L82 131.5L80.5 133L80.5 139L79 139L76.5 137L76 134.5L78.5 133.5L78.5 132.5L76.5 132.5L76.5 131.5L78 130.5L80 122L82 116.5L83 116L82.5 112.5L77 112L51 108.5L49.5 110.5L43.5 113L39 117.5L39 122L42.5 132.5L44 134.5L44 137L47 140.5L47 142L42 142L42 138L39.5 138L40 135.5L39 135L34 121.5L31 117L31 115.5L33 114.5L33.5 112.5L30.5 112L25 113L23.5 115.5L23 131L21.5 132.5L21 138.5L19.5 138.5L16.5 135L17 133.5L19.5 133L19 131.5L17.5 132L19 130.5L18 108L21 107.5L26.5 104L27 100.5L24.5 91.5L22 87.5L21.5 84L20.5 83L18.5 83L18 81.5L23 73L37 67.5L71.5 67.5L82.5 66L96 61L109 62.5L114 62.5L116 61.5L131 61.5L131.5 60L126 55.5L122.5 50.5L116 32.5L112 27L107.5 25.5L96 25.5L88 27.5L81.5 27L96.5 23L97 13L98.5 14L100.5 22L105.5 22L106 19.5L107.5 19.5L108.5 15L108.5 9L107.5 5.5L108.5 6Z"/><g clip-path="url(#skin)"></g></svg>
+    <div class="bars"><span id="gait" hidden></span><span id="hp" class="bar" role="img" aria-label="Health"></span><span id="stam" class="bar" role="img" aria-label="Strength"></span></div>
+    <div id="small">
+      <span id="food" class="slat off" role="img" aria-label="Food"><svg viewBox="0 0 18 20"><clipPath id="tuft"><path d="M8 20C8 12 6 6 2 2C3 8 4 14 5 20ZM10.500 20C9 12 9.500 5 11 0C13 6 13.500 13 13 20ZM14 20C14 14 15 9 18 6C17.500 12 17 16 16.500 20ZM5 20C4 16 2.500 12 0 9.500C.5 14 1.500 17 2.500 20Z"/></clipPath><g clip-path="url(#tuft)"><rect width="18" height="20"/><rect width="18" height="20"/></g></svg></span>
+      <span id="water" class="slat off" role="img" aria-label="Water"><svg viewBox="0 0 18 20"><clipPath id="drop"><path d="M9 0C12 5 16 9 16 13.500A7 6.500 0 0 1 2 13.500C2 9 6 5 9 0Z"/></clipPath><g clip-path="url(#drop)"><rect width="18" height="20"/><rect width="18" height="20"/></g></svg></span>
+      <span id="harem" class="slat off"></span>
+      <span id="kin" class="slat off"></span>
+    </div>
+  </div>
+  <div id="words"><div id="hint" class="slat" role="status"></div><div id="note" class="slat" role="status"></div></div>
+  <div id="beat" aria-hidden="true"><div class="slat" style="position:absolute;inset:-4px"></div><u></u><s></s><em></em><b></b></div>
+  <div id="tell" class="slat" aria-hidden="true"><span id="telling"></span><i></i></div>
+  <button id="use" class="slat off" data-act="use"></button>
+  <div id="stick"><span class="slat">Put your left thumb here and push</span><div id="nub"></div></div>
+  <div id="pad"><button data-act="attack">Attack</button><button data-act="jump" id="hop">Jump</button><button data-act="brace">Brace</button><button data-act="bugle">Bugle</button><button data-act="use" id="touse" hidden></button></div>
+</div>
+<div id="lid"></div>
+<div id="card" role="status"><div id="when"></div><h2 id="name"></h2><p id="line"></p></div>
+<button id="skip" data-act="use">Skip</button>
+<div id="fade"></div>
+<main id="title" class="sign">
+  <h1>Rut season</h1>
+  <p>You are a bull elk, and the frost has come. Win a herd, and hold it until the snow.</p>
+  <div id="wait"><span id="load">Loading the valley</span><div id="track"><div id="bar"></div></div></div>
+  <div id="start">
+    <button id="go" class="main">New season</button>
+    <button id="new" class="plain" hidden>New season</button><button id="free" class="plain">Free roam</button>
+    <fieldset><legend>Difficulty</legend><div class="pick" id="level"><button data-level="0" aria-pressed="false">Easy</button><button data-level="1" aria-pressed="true">Normal</button><button data-level="2" aria-pressed="false">Hard</button></div></fieldset>
+  </div>
+</main>
+<section id="down" class="sign" aria-live="polite"><h2>You went down</h2><p id="why"></p><button id="up" class="main">Get up</button></section>
+<section id="pause" class="board" role="dialog" aria-modal="true" aria-labelledby="pt"><div class="sign">
+  <h2 id="pt">Paused</h2><p id="where"></p>
+  <div class="row" style="margin-top:14px"><button id="resume" class="main">Resume</button><button id="retry" class="plain">Start chapter again</button><button id="snap" class="plain">Photo</button><button id="leave" class="plain">Title screen</button></div>
+  <div class="two"><div><h3>Controls</h3><dl id="ctl"></dl></div>
+  <div><h3>What you see</h3><dl id="marks">
+    <dt><span class="bar hp"></span></dt><dd>Health</dd><dt><span class="bar stam"></span></dt><dd>Strength</dd>
+    <dt><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M8 20C8 12 6 6 2 2C3 8 4 14 5 20ZM10.500 20C9 12 9.500 5 11 0C13 6 13.500 13 13 20ZM14 20C14 14 15 9 18 6C17.500 12 17 16 16.500 20ZM5 20C4 16 2.500 12 0 9.500C.5 14 1.500 17 2.500 20Z"/></svg></dt><dd>Food. Red: soon</dd>
+    <dt><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M9 0C12 5 16 9 16 13.500A7 6.500 0 0 1 2 13.500C2 9 6 5 9 0Z"/></svg></dt><dd>Water. Red: soon</dd>
+    <dt><i class="goal"></i></dt><dd>The way</dd><dt><i class="bull"></i></dt><dd>A rival</dd>
+    <dt><i class="cow"></i></dt><dd>A cow</dd><dt><i class="mine"></i></dt><dd>Your cow</dd>
+    <dt><i class="water"></i></dt><dd>Water</dd><dt><i class="call"></i></dt><dd>A call</dd>
+  </dl>
+  <h3>Settings</h3><div id="sets"></div>
+  <label class="set">Camera speed<input id="sense" type="range" min="0.4" max="2" step="0.1" value="1"></label>
+  <fieldset><legend>Difficulty</legend><div class="pick" id="level2"><button data-level="0" aria-pressed="false">Easy</button><button data-level="1" aria-pressed="true">Normal</button><button data-level="2" aria-pressed="false">Hard</button></div></fieldset></div></div>
+</div></section>
+<section id="end" class="board" role="dialog" aria-modal="true" aria-labelledby="et"><div class="sign" style="width:min(520px,100%)">
+  <h2 id="et">The season</h2><p id="says"></p><dl id="sums"></dl>
+  <div class="row"><button id="on" class="main">Free roam</button><button id="over" class="plain">Title screen</button></div>
+</div></section>
+<div id="shot"><button id="back" class="slat">Back to the game</button></div>
+<script type="module">
+import('./js/game.js').then(m => m.boot()).catch(e => { console.error(e); document.getElementById('load').textContent = 'The game failed to load. Reload the page to try again.'; });
+</script>
+</body>
+</html>

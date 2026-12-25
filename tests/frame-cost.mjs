@@ -1,0 +1,5 @@
+// What a frame of the whole game costs without the picture, in processor time (a busy machine disturbs it little):
+//   LANE=… node --no-warnings --import ./sim-hook.mjs frame-cost.mjs [seconds 12] [speed of the player 0…11]. With --cpu-prof, read the profile with cost-top.mjs <file>
+import * as m from './sim.mjs'; m.seed?.(4); const b = await m.boot(), G = b.G || b, T = +process.argv[2] || 12, v = +(process.argv[3] ?? 6); G.play(); G.auto = { dir: 0, speed: v }; for (let i = 0; i < 120; i++) G.tick(1 / 60);
+const ms = [], c0 = process.cpuUsage(); for (let i = 0; i < T * 60; i++) { G.auto.dir = Math.sin(i / 200) * 2; const t = performance.now(); G.tick(1 / 60); ms.push(performance.now() - t); } const c1 = process.cpuUsage(c0); ms.sort((a, b) => a - b); const q = p => ms[Math.floor(p * ms.length)].toFixed(2);
+console.log(`${G.all.length + 1} animals: processor ${((c1.user + c1.system) / 1000 / ms.length).toFixed(2)} ms a frame; clock best tenth ${q(.1)}, median ${q(.5)}`); process.exit();

@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf8><body style="margin:0"><script type="importmap">{"imports":{"three":"/lib/three.module.js","three/addons/":"/jsm/"}}</script>
+<script type=module>
+// loads the exported file with the stock loader and draws the middle and end of every clip
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const g = await new GLTFLoader().loadAsync('/tests/_elk.glb'), R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }), S = new THREE.Scene(), C = new THREE.PerspectiveCamera(34, 1.35, .1, 100); R.setSize(324, 240); S.background = new THREE.Color(0xb9c4c9); S.add(g.scene, new THREE.HemisphereLight(0xffffff, 0x886644, 2.2)); const d = new THREE.DirectionalLight(0xffffff, 2.5); d.position.set(3, 5, 2); S.add(d, new THREE.GridHelper(8, 8, 0x777777, 0x999999)); C.position.set(5.2, 1.9, 2.4); C.lookAt(0, 1.05, .1);
+const M = new THREE.AnimationMixer(g.scene), c = document.createElement('canvas'), n = g.animations.length; c.width = 324 * 5; c.height = 240 * Math.ceil(n * 2 / 5); const x = c.getContext('2d'); let k = 0; for (const a of g.animations) for (const f of [.35, .98]) { M.stopAllAction(); M.clipAction(a).reset().play(); M.setTime(a.duration * f); R.render(S, C); x.drawImage(R.domElement, 324 * (k % 5), 240 * (k / 5 | 0)); x.font = '16px sans-serif'; x.fillText(a.name + ' ' + f, 324 * (k % 5) + 8, 240 * (k / 5 | 0) + 20); k++; }
+let tri = 0; g.scene.traverse(o => { if (o.geometry) tri += o.geometry.index ? o.geometry.index.count / 3 : 0; }); window.img = c.toDataURL('image/jpeg', .88); window.info = { clips: n, tri, meshes: g.scene.children.length }; window.ready = true;
+</script>

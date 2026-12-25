@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rut season story</title>
+<meta name="claude:search" content="How the browser game Rut season was made: you are a bull elk through one autumn. From the first draft without legs to a herd, fights, courtship, wolves, snow and a calf in June. Films from the game, before and after pictures, a time line, tests, numbers and what is still missing.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Vollkorn:wght@500;600&display=swap">
+<style>
+:root {
+  --haze: #e4e9ea;      /* cold mountain light: the ground of the page */
+  --haze-2: #d2dadc;
+  --ink: #18201c;
+  --ink-2: #46524d;
+  --line: #b9c4c5;
+  --timber: #151b18;    /* dark spruce: the film bands */
+  --timber-2: #26302b;
+  --snow: #eef2f1;
+  --snow-2: #aebab6;
+  --gold: #a8650f;      /* aspen leaves */
+  --gold-lit: #e0a63f;
+  --g1: #d0a25c; --g2: #a8650f; --g3: #5c3508; /* easy, normal, hard */
+  --was: #84908f;
+  --head: "Vollkorn", Georgia, "Times New Roman", serif;
+  --body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--haze); color: var(--ink); font: 400 17px/1.6 var(--body); overflow-x: clip; }
+img, video { display: block; width: 100%; height: auto; }
+h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; padding: 0; }
+h1, h2 { font-family: var(--head); font-weight: 500; line-height: 1.06; letter-spacing: -0.012em; text-wrap: balance; }
+h1 { font-size: clamp(48px, 9vw, 112px); }
+h2 { font-size: clamp(32px, 4.6vw, 54px); }
+h3 { font: 600 17px/1.35 var(--body); }
+a { color: inherit; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.dark :focus-visible, .hero :focus-visible { outline-color: var(--gold-lit); }
+.skip { position: absolute; left: 16px; top: -80px; z-index: 9; background: var(--snow); padding: 12px 16px; }
+.skip:focus { top: 16px; }
+
+.in { width: min(1120px, 100% - 32px); margin-inline: auto; }
+.txt { max-width: 37rem; }
+.txt > * + * { margin-top: 1.05em; }
+.txt h2 + p { margin-top: 0.75em; }
+.lead { font: 500 clamp(20px, 2.2vw, 25px)/1.42 var(--head); }
+section { padding-block: clamp(64px, 10vw, 136px); }
+section + section:not(.dark) { padding-top: 0; }
+.dark + section:not(.dark) { padding-top: clamp(64px, 10vw, 136px) !important; }
+.dark { background: var(--timber); color: var(--snow); }
+.gap { margin-top: clamp(36px, 5vw, 64px); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.two.low { align-items: end; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 720px) { .three { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+@media (max-width: 820px) { .two { grid-template-columns: minmax(0, 1fr); } }
+figcaption, .note { font-size: 14px; line-height: 1.5; color: var(--ink-2); margin-top: 12px; max-width: 42rem; }
+.dark figcaption, .dark .note { color: var(--snow-2); }
+
+/* the opening picture */
+.hero { position: relative; min-height: min(100svh, 1000px); display: flex; align-items: flex-end; background: var(--timber); color: #fff; overflow: hidden; }
+.hero .film { position: absolute; inset: 0; }
+.hero .film video, .hero .film img { width: 100%; height: 100%; object-fit: cover; object-position: 35% 40%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(12 17 14 / 0.86) 0, rgb(12 17 14 / 0.5) 30%, rgb(12 17 14 / 0) 62%); pointer-events: none; }
+.hero .in { position: relative; z-index: 1; padding-block: 40px clamp(32px, 5vw, 64px); }
+.hero p { font: 500 clamp(19px, 2.1vw, 25px)/1.4 var(--head); max-width: 33rem; margin-top: 16px; }
+.hero .go { display: inline-block; margin-top: 22px; padding: 11px 0; font: 600 16px/1.4 var(--body); }
+
+/* moving pictures */
+.film { position: relative; background: var(--timber-2); }
+.film video, .film img { aspect-ratio: 16 / 9; object-fit: cover; }
+.hero .film video, .hero .film img { aspect-ratio: auto; }
+.film button { position: absolute; right: 10px; bottom: 10px; z-index: 2; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(12 17 14 / 0.62); color: #fff; cursor: pointer; display: grid; place-items: center; }
+.film button:hover { background: rgb(12 17 14 / 0.88); }
+.film button svg { width: 16px; height: 16px; fill: currentColor; }
+.full .film video, .full .film img { max-height: 92svh; }
+.full figcaption { max-width: none; padding-inline: max(16px, (100% - 1120px) / 2); }
+
+/* before and after */
+.cmp { position: relative; overflow: hidden; background: var(--timber-2); touch-action: pan-y; --x: 50%; }
+.cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.cmp .old { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.cmp i { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+.cmp i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46' fill='none' stroke='%2318201c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 15l-8 8 8 8M28 15l8 8-8 8'/%3E%3C/svg%3E") center / 100%; box-shadow: 0 1px 8px rgb(0 0 0 / 0.35); }
+.cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.cmp:focus-within { outline: 3px solid var(--gold); outline-offset: 3px; }
+.dark .cmp:focus-within { outline-color: var(--gold-lit); }
+.cmp span { position: absolute; bottom: 10px; padding: 4px 10px; font-size: 14px; line-height: 1.4; background: rgb(12 17 14 / 0.72); color: #fff; pointer-events: none; }
+.cmp .l { left: 10px; } .cmp .r { right: 10px; }
+
+/* the walk through the day */
+.reel { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; padding-inline: max(16px, 50vw - 560px); scroll-padding-inline: max(16px, 50vw - 560px); overscroll-behavior-x: contain; }
+.reel::-webkit-scrollbar { display: none; }
+.reel li { flex: 0 0 min(820px, 84vw); scroll-snap-align: start; }
+.reel .pic { aspect-ratio: 16 / 10; background: var(--timber-2); }
+.reel .pic img { width: 100%; height: 100%; object-fit: cover; }
+.reel h3 { margin-top: 18px; font: 500 clamp(22px, 2.4vw, 28px)/1.2 var(--head); }
+.reel p { margin-top: 6px; max-width: 34rem; color: var(--snow-2); font-size: 16px; }
+.reel time { display: block; margin-top: 16px; font-size: 15px; color: var(--gold-lit); font-variant-numeric: tabular-nums; }
+.reel time + h3 { margin-top: 2px; }
+.clock { display: flex; gap: 0 4px; flex-wrap: wrap; align-items: center; margin-top: 26px; }
+.clock button { font: 500 15px/1 var(--body); min-width: 44px; height: 44px; padding: 0 9px; background: none; border: 0; color: var(--snow-2); cursor: pointer; font-variant-numeric: tabular-nums; border-bottom: 2px solid transparent; }
+.clock button:hover { color: #fff; }
+.clock button[aria-current] { color: #fff; border-color: var(--gold-lit); }
+.clock .step { font-weight: 600; color: var(--timber); background: var(--snow); padding: 0 18px; margin-right: 8px; }
+.clock .step:hover { color: var(--timber); background: #fff; }
+.clock .step:disabled { opacity: 0.35; cursor: default; }
+
+/* figures and tables */
+.nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 28px 32px; border-top: 1px solid var(--line); padding-top: 26px; }
+.dark .nums { border-color: #3a4640; }
+.nums dt { font: 500 clamp(34px, 4vw, 46px)/1 var(--head); font-variant-numeric: lining-nums; }
+.nums dd { font-size: 15px; line-height: 1.45; margin-top: 8px; color: var(--ink-2); max-width: 15rem; }
+.nums div { display: flex; flex-direction: column; }
+.dark .nums dd { color: var(--snow-2); }
+.chart h3 { font: 500 24px/1.25 var(--head); }
+.chart > p { font-size: 15px; color: var(--ink-2); margin-top: 6px; max-width: 40rem; line-height: 1.5; }
+.chart svg { display: block; width: 100%; margin-top: 18px; overflow: visible; font: 500 14px var(--body); }
+.chart svg text { fill: var(--ink); } .chart svg .dim { fill: var(--ink-2); font-weight: 400; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 14px; font-size: 14px; list-style: none; color: var(--ink-2); }
+.key b { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+
+.chap { list-style: none; border-top: 1px solid #3a4640; }
+.chap li { display: grid; grid-template-columns: 8.5rem minmax(0, 13rem) minmax(0, 1fr); gap: 4px 24px; padding: 15px 0; border-bottom: 1px solid #3a4640; align-items: baseline; }
+.chap time { color: var(--snow-2); font-size: 15px; }
+.chap b { font: 500 21px/1.25 var(--head); }
+.chap span { color: var(--snow-2); font-size: 16px; line-height: 1.5; }
+@media (max-width: 720px) { .chap li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+.map { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 255px), 1fr)); gap: 34px 40px; }
+.map h3 { font: 500 21px/1.25 var(--head); padding-top: 12px; border-top: 1px solid var(--ink); }
+.map p { font-size: 15px; line-height: 1.52; color: var(--ink-2); margin-top: 6px; }
+
+.mos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.mos figure { grid-column: span 2; } .mos .w3 { grid-column: span 3; } .mos .w4 { grid-column: span 4; } .mos .w6 { grid-column: span 6; }
+.mos img { aspect-ratio: 16 / 10; object-fit: cover; } .mos .w3 img, .mos .w3 video { aspect-ratio: 16 / 9; }
+.mos figcaption { margin-top: 8px; margin-bottom: 14px; }
+@media (max-width: 720px) { .mos figure, .mos .w4 { grid-column: span 3; } .mos .w3, .mos .w6, .mos .last { grid-column: span 6; } }
+
+.found { list-style: none; border-top: 1px solid var(--line); }
+.found li { padding: 18px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 48px; }
+.found b { font-weight: 600; display: block; } .found span { color: var(--ink-2); }
+@media (max-width: 720px) { .found li { grid-template-columns: minmax(0, 1fr); } }
+.plain { padding-left: 1.1em; } .plain li + li { margin-top: 0.7em; }
+.end { position: relative; padding: 0; }
+.end img { width: 100%; height: min(86svh, 820px); object-fit: cover; object-position: 38% 50%; }
+.end div { position: absolute; left: 0; right: 0; bottom: clamp(28px, 6vw, 72px); color: #fff; }
+.end::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(to top, rgb(12 17 14 / 0.7), rgb(12 17 14 / 0)); }
+.end div { z-index: 1; } .end p { margin-top: 12px; } .end a { font-weight: 600; display: inline-block; padding: 11px 0; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#wish">Skip the opening film</a>
+
+<header class="hero">
+  <div class="film" data-film="walk" data-label="An elk bull walks across a meadow in front of snowy mountains"></div>
+  <div class="in">
+    <h1>Rut season</h1>
+    <p>A browser game in which you are a bull elk. This is how it grew in less than a day, from one wish to a whole autumn.</p>
+    <a class="go" href="https://elk.lamhoangtung.io.vn/">Play it in your browser</a>
+  </div>
+</header>
+
+<main>
+<section id="wish">
+  <div class="in two">
+    <div class="txt">
+      <h2>One wish</h2>
+      <p class="lead">Be an elk in the rutting season. He should look real, and he should open from a link.</p>
+      <p>That was the morning of 24 December 2026. There was no game yet, no picture and no sound.</p>
+      <p>About 21 hours later there was a valley with a herd, a story in eleven chapters, rivals, wolves, a grizzly, first snow and a calf in June. The way there was full of mistakes. Some of them are on this page, because they show best how far he has come.</p>
+      <p>The films were drawn by the game itself, in a web browser, and so were nearly all pictures. The grey models and the pictures of sound come from the workshop. Nothing was painted over.</p>
+    </div>
+    <figure>
+      <img src="media/s_eye.jpg" width="960" height="540" alt="The eye of the bull from very close, with hair around it and the sky mirrored in it">
+      <figcaption>His eye today, as close as the camera can go.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="dark" id="draft">
+  <div class="in">
+    <div class="txt">
+      <h2>The first draft had no legs</h2>
+      <p>At 09:46 he got his first colours. He also floated, because the legs were missing. A quarter of an hour later he had legs, a green carpet to stand on and a button to start.</p>
+      <p>The first verdict was: not world class yet. That was fair. Pull the line and see the same view today.</p>
+    </div>
+    <figure class="gap">
+      <div class="cmp" style="aspect-ratio:16/9" data-old="old_game" data-new="s_own" data-l="24 December, 10:01" data-r="Today" data-name="The first view of the game against the same view today"></div>
+      <figcaption>Both times you stand behind the bull and look over his meadow. Drag the line, or use the arrow keys.</figcaption>
+    </figure>
+    <figure class="gap">
+      <img src="media/old_float.jpg" width="1600" height="466" alt="Three views of a dark elk body with antlers that floats above a green field without any legs" loading="lazy">
+      <figcaption>09:46. The elk without legs, from three sides. The shadow is correct.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="dark" id="day" style="padding-top:0">
+  <div class="in">
+    <div class="txt">
+      <h2>Walk through the day</h2>
+      <p>Fourteen stops from the first shape to today. All times are UTC.</p>
+    </div>
+  </div>
+  <ol class="reel gap" id="reel" tabindex="0" aria-label="Time line, fourteen stops"></ol>
+  <div class="in"><nav class="clock" id="clock" aria-label="Stops of the time line"></nav></div>
+</section>
+
+<section id="legs">
+  <div class="in two">
+    <div class="txt">
+      <h2>Every leg has its own time</h2>
+      <p>In the first two versions he walked the way many game animals do. A finished movement was played, and another one was mixed in when he went faster. You could see it. The hooves slid by up to 2.8 centimetres and the legs never carried anything.</p>
+      <p>Version three threw those movements away. Now each hoof looks for its next place on the real ground. It lands, takes weight, pushes and leaves. The back rises and the ankles sink because of that push. In a walk his head goes up and down by 6.8 centimetres, twice in every stride.</p>
+    </div>
+    <div class="txt">
+      <p>The rhythm was measured, first from film of a real bull in the rut and then from the elk that Eadweard Muybridge photographed in 1887. That is why a walk turns into a trot here the way it does in the animal. One hind leg hurries, and the others follow.</p>
+      <p>When he stands, each hoof carries a little more than a quarter of his weight. In a gallop a single hoof can take 1.6 times his whole weight for a moment.</p>
+    </div>
+  </div>
+  <figure class="full gap">
+    <div class="film" data-film="legs" data-label="Close view of the legs and hooves of the walking elk"></div>
+    <figcaption>Walking pace. The hoof stays where it was put until the leg is done with it.</figcaption>
+  </figure>
+  <div class="in two gap">
+    <figure>
+      <div class="cmp" style="aspect-ratio:4/3" data-old="old_legs" data-new="s_legs" data-l="First draft" data-r="Today" data-name="The legs of the first draft against the legs today"></div>
+      <figcaption>Posts with shoes, and legs with knees, tendons and split hooves that spread under load.</figcaption>
+    </figure>
+    <div class="chart" id="feet">
+      <h3>When a hoof is on the ground</h3>
+      <p>Two strides of each gait, drawn from the numbers the game uses. A bar means the hoof is down. In a gallop there are moments without any bar. Then he flies.</p>
+      <div></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="face" style="padding-top:0">
+  <figure class="full">
+    <div class="film" data-film="gallop" data-label="The bull gallops along a dirt track towards the viewer"></div>
+    <figcaption>Flat out, about 12 metres a second.</figcaption>
+  </figure>
+  <div class="in two gap">
+    <div class="txt">
+      <h2>A face that can call</h2>
+      <p>The first mouth was a slit with one tooth. Now there is a jaw with lips, a tongue in three parts, teeth, nostrils that open, ears that turn on their own and eyes that move behind real lids.</p>
+      <p>When he bugles, he stretches his neck, lays the antlers back and the whole throat works. On the last morning his calling mouth was made once more, after a photograph of a real bull. When he grazes, he tears grass and chews. When he is tired, he breathes through an open mouth.</p>
+    </div>
+    <figure>
+      <div class="cmp" style="aspect-ratio:4/3" data-old="old_head" data-new="s_head" data-l="First draft" data-r="Today" data-name="The head of the first draft against the head today"></div>
+    </figure>
+  </div>
+  <figure class="in gap">
+    <div class="film" data-film="bugle" data-label="The bull lifts his head and bugles"></div>
+    <figcaption>The bugle, the call of the rut.</figcaption>
+  </figure>
+  <figure class="in gap">
+    <img src="media/mouth_clay.jpg" width="1400" height="300" alt="Four grey models of the elk head with an open mouth, the last one drawn as a net of lines" loading="lazy">
+    <figcaption>13:22. The same mouth as bare clay and as a net. The whole bull today has 67 joints and 48,798 triangles.</figcaption>
+  </figure>
+</section>
+
+<section id="sound">
+  <div class="in two">
+    <div class="txt">
+      <h2>No sound was recorded</h2>
+      <p>Every sound is calculated in the browser when the game starts. Hooves on seven kinds of ground. Grass being torn. Water, wind, rain, insects, antlers that scrape, engines, a last breath.</p>
+      <p>The calls were built towards numbers from a published study of real elk. A bugle starts low, jumps up and holds. The game’s bugle holds its highest note at 2,421 hertz. The mean of the real ones is 2,359.</p>
+      <p>One thing has to be said here. The AI helpers cannot hear. They measured the sound and looked at it, as in the picture below.</p>
+    </div>
+    <div class="chart" id="pitch">
+      <h3>The calls, real and calculated</h3>
+      <p>Lowest, middle and highest pitch in hertz. The nearer the pair, the closer the copy.</p>
+      <div></div>
+    </div>
+  </div>
+  <figure class="in gap">
+    <img src="media/sound.jpg" width="1680" height="684" alt="Twelve small pictures of sounds, bright where the sound is strong: steps on turf, mud, water, gravel, road, snow and wood, a tendon, a clack, a fall and a splash" loading="lazy">
+    <figcaption>What a sound looks like. Steps on turf, mud, water, gravel, road, snow and wood, and below them a tendon, clacking hooves, a fall and a splash.</figcaption>
+  </figure>
+</section>
+
+<section class="dark" id="fight" style="padding-top:0">
+  <figure class="full">
+    <div class="film" data-film="lock" data-label="Two bulls push against each other with locked antlers"></div>
+    <figcaption>Antlers find each other tine by tine. The two bulls are kept apart by their real shapes.</figcaption>
+  </figure>
+  <div class="in two gap">
+    <div class="txt">
+      <h2>Two bulls, one herd</h2>
+      <p>A fight is about timing. A rival drops his head before he comes. You can brace, step aside, turn him or hit him while he is off balance. When he charges, a sign beside his head turns yellow. That is the moment for the counter blow. Pushing the button as fast as you can does not help. A test player who did only that won 2.5 fights in a hundred.</p>
+      <p>Wounds stay where they were made, and they matter. With a torn foreleg his head dips by up to 24 centimetres at every step, the way a lame animal saves the sore leg. A badly torn leg takes most of his speed. He bleeds, the blood dries, and a cold creek helps.</p>
+    </div>
+    <figure>
+      <div class="cmp" style="aspect-ratio:3/2" data-old="old_wound" data-new="s_wound" data-l="First try, 13:31" data-r="Today" data-name="The first wounds against the wounds today"></div>
+      <figcaption>The first wounds looked like red tassels. Now the skin opens and the blood runs down through the hair.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="fair">
+  <div class="in two">
+    <div class="chart" id="wins">
+      <h3>How often a decent player wins</h3>
+      <p>A program that reacts about as fast as a person fought each bull 25 to 200 times.</p>
+      <div></div>
+      <ul class="key"><li><b style="background:var(--g1)"></b>Easy</li><li><b style="background:var(--g2)"></b>Normal</li><li><b style="background:var(--g3)"></b>Hard</li></ul>
+    </div>
+    <div class="chart" id="clip">
+      <h3>How deep antlers went into a body</h3>
+      <p>The worst moment in each scene, in centimetres. Measured on the real skin of both animals, before and after the contact work. A hit from the side got a little worse, all others better.</p>
+      <div></div>
+      <ul class="key"><li><b style="background:var(--was)"></b>Before</li><li><b style="background:var(--g2)"></b>After</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="love" style="padding-top:0">
+  <figure class="full">
+    <div class="film" data-film="court" data-label="A bull stands close beside a cow elk in low evening light, then both heads from very near"></div>
+    <figcaption>From the scene in which the first cow decides to stay. The whole scene runs a little over half a minute.</figcaption>
+  </figure>
+  <div class="in two gap">
+    <div class="txt">
+      <h2>The heart of it is patience</h2>
+      <p>Winning a fight gives you room. It does not give you company. A cow decides for herself.</p>
+      <p>You come slowly and from the side. You stop when she looks up. You let her smell you. Then your noses touch, and you walk side by side for a while. When they mate, the picture turns away to the evening sky.</p>
+    </div>
+    <div class="txt">
+      <p>A patient test player wins a cow in 68 to 82 seconds. One that rushes at her never does.</p>
+      <p>Then you have to keep them. With three cows, a bull who guards them still has all three after four and a half minutes. A bull who only stands there has lost two.</p>
+      <p>The herd lives without you, too. Cows graze, lie down, chew, scratch, watch the wind and warn each other.</p>
+    </div>
+  </div>
+  <div class="in three gap">
+    <figure><img src="media/love1.jpg" width="884" height="466" alt="The bull lowers his head to the head of a cow on a golden meadow" loading="lazy"><figcaption>She lets him come near.</figcaption></figure>
+    <figure><img src="media/love2.jpg" width="884" height="466" alt="Bull and cow walk side by side towards the viewer" loading="lazy"><figcaption>They walk side by side.</figcaption></figure>
+    <figure><img src="media/love3.jpg" width="884" height="466" alt="At dusk the bull lifts his head and calls while the cow grazes beside him" loading="lazy"><figcaption>At dusk he calls, and she stays.</figcaption></figure>
+  </div>
+  <figure class="in gap">
+    <div class="film" data-film="june" data-label="On a green meadow a cow licks her newborn calf, which tries to stand, falls and at last stands beside her"></div>
+    <figcaption>Next June. She licks her calf, it tries to stand, goes down, tries again and stands. In five test seasons there were three to five calves each time.</figcaption>
+  </figure>
+</section>
+
+<section id="needs">
+  <div class="in two">
+    <div class="txt">
+      <h2>A body needs things</h2>
+      <p>He gets hungry, thirsty and tired. He eats, drinks, lies down, sheds water and dung, rolls in the mud and rubs his antlers on a trunk until the bark hangs down.</p>
+      <p>Grass is not endless. After twelve bites a patch is nearly bare, and the next patch is still full, so he moves on like a real grazer.</p>
+      <p>Before he lies down he walks a small circle, smells the ground and paws his bed. Then the forelegs fold first.</p>
+    </div>
+    <figure>
+      <img src="media/s_graze.jpg" width="960" height="540" alt="The bull grazes with his head low" loading="lazy">
+      <figcaption>He tears the grass, lifts his head to chew and looks around.</figcaption>
+    </figure>
+  </div>
+  <figure class="in gap">
+    <div class="film" data-film="lie" data-label="The bull folds his legs and lies down in the grass"></div>
+    <figcaption>Lying down, knees first. 184 test runs broke off such movements at bad moments. He always found his feet.</figcaption>
+  </figure>
+</section>
+
+<section class="dark" id="valley">
+  <div class="in">
+    <div class="txt">
+      <h2>The valley has its own plans</h2>
+      <p>The mountains come from public height data and aerial pictures of a real range. Between them live animals that want something. Wolves test the herd and look for the weak one. A grizzly stands up to see you better. Bison lift their tails at least 2.8 seconds before they charge, so you can read it.</p>
+      <p>There is a dirt track, too. Drivers slow down, wait, flash their lights and sound the horn. The cars are solid, and so are you. The same is true for the fallen logs, the rails and the posts of the fence.</p>
+    </div>
+    <div class="mos gap" id="mos"></div>
+  </div>
+</section>
+
+<section id="season">
+  <div class="in">
+    <div class="txt">
+      <h2>First snow changes the rules</h2>
+      <p>Twelve kinds of weather and light run from dawn mist to storm, night, frost and June. Snow covers the grass, so he has to dig for it with a foreleg. Every hoof leaves a print, and flakes stay on his back until he shakes them off.</p>
+      <p>When June comes, the meadow is green. The bulls carry short, thick antlers in brown fur then, because new ones are growing.</p>
+    </div>
+  </div>
+  <figure class="full gap">
+    <div class="film" data-film="snow" data-label="The bull walks over snowy ground while snow falls"></div>
+    <figcaption>21 October in the story, the day of the first snow.</figcaption>
+  </figure>
+</section>
+
+<section class="dark" id="chapters">
+  <div class="in">
+    <div class="two low">
+      <div class="txt">
+        <h2>A season in eleven chapters</h2>
+        <p>The story starts with a defeat. You have until the snow to win a herd and keep it. One season takes about 22 to 28 minutes.</p>
+        <p>The lines below are the ones the game itself uses to open each chapter.</p>
+      </div>
+      <figure><img src="media/title_frost.jpg" width="1280" height="720" alt="A film picture with the title First frost, 12 September: elk stand against a low sun" loading="lazy"><figcaption>15:53. The first scene of the story, still in its first dress.</figcaption></figure>
+    </div>
+    <ol class="chap gap" id="chap"></ol>
+  </div>
+</section>
+
+<section id="all">
+  <div class="in">
+    <div class="txt">
+      <h2>Everything that was thought about</h2>
+      <p>A game animal is made of small decisions. These are the parts that got their own work, their own tests and often a second and third try.</p>
+    </div>
+    <div class="map gap" id="map"></div>
+  </div>
+</section>
+
+<section id="tests">
+  <div class="in two">
+    <div class="txt">
+      <h2>How do you test an elk?</h2>
+      <p>Mostly without looking. Small programs played the game without drawing it and wrote down what went wrong.</p>
+      <p>Some played whole seasons, from the first frost to June. Five of five reached the end. Some fought. Some courted, politely and rudely. Some only interrupted the bull while he was scratching himself.</p>
+      <p>One measured the distance from every antler tine to every body, in centimetres. Another watched the camera for about 27,000 pictures and never found it inside a car.</p>
+    </div>
+    <figure>
+      <img src="media/shapes.jpg" width="1860" height="560" alt="Elk heads whose antlers are covered with coloured balls that mark the solid shape" loading="lazy">
+      <figcaption>13:28. The coloured balls are what the antlers feel like to the other bull. The picture shows whether they fit.</figcaption>
+    </figure>
+  </div>
+  <div class="in gap chart" id="speed">
+    <h3>Is it fast enough?</h3>
+    <p>Time for one picture on a real M1 MacBook Air, in thousandths of a second. Everything left of the line at 8.3 gives 120 pictures a second.</p>
+    <div></div>
+    <ul class="key"><li><b style="background:var(--was)"></b>Build 1, 24 December 17:00</li><li><b style="background:var(--g1)"></b>Build 2, 18:20</li><li><b style="background:var(--g2)"></b>Build 4, that night</li></ul>
+  </div>
+  <dl class="in nums gap" id="nums"></dl>
+</section>
+
+<section id="review">
+  <div class="in">
+    <div class="txt">
+      <h2>Then four readers took it apart</h2>
+      <p>In the last night four fresh AI reviewers got the game with one task: find what is wrong. One looked, one played, one read the code, one searched for bodies that touch. Together they came back with 69 findings.</p>
+      <p>In the middle of it, at 03:47, the computer crashed. The game was safe. The tools had to be built again.</p>
+    </div>
+    <ul class="found gap" id="found"></ul>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="in two">
+    <div class="txt">
+      <h2>What is missing</h2>
+      <p>It would be easy to leave this part out. Please keep it in mind when you play.</p>
+    </div>
+    <ul class="plain txt">
+      <li>It was never tested on a real iPhone. The speed was measured on one M1 laptop only, and the changes of the last hours came after that. Phone screens were simulated.</li>
+      <li>The sound was measured and looked at. No person on the team has listened to all of it.</li>
+      <li>The act of mating is not shown. The scene cuts away, on purpose.</li>
+      <li>The test players are programs. How the game feels to many different people is not known yet.</li>
+      <li>Close to the camera you can still find places where hair, grass or snow give away that they are drawn.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="who">
+  <div class="in two">
+    <div class="txt">
+      <h2>Who made this</h2>
+      <p class="lead">One person directed it. Claude, an AI, did the work together with a team of AI helpers.</p>
+      <p>The person said what was wrong, again and again, and what the game should feel like. One Claude led the work. Eleven helpers built, each with one part of the animal or its world. Four reviewed. One made this page.</p>
+    </div>
+    <div class="txt">
+      <p>The photographs and scans in the ground, the bark and the sky are free material without rights. The bull, the other animals, the cars, the movement and all sounds were made for this game by code.</p>
+      <p>The drawing in the browser is done with three.js, a free library.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="end dark">
+  <img src="media/s_moon.jpg" alt="The bull stands in the moonlight, behind him dark woods and snowy mountains" loading="lazy">
+  <div><div class="in" style="position:static">
+    <h2>The frost has come</h2>
+    <p><a href="https://elk.lamhoangtung.io.vn/">Play it in your browser</a></p>
+  </div></div>
+</footer>
+
+<script>
+{
+  const $ = (s, o = document) => o.querySelector(s), el = (t, a = {}, ...c) => { const e = document.createElement(t); for (const k in a) if (k === 'text') e.textContent = a[k]; else e.setAttribute(k, a[k]); e.append(...c); return e; };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'), M = 'media/';
+
+  // ---- the walk through the day
+  const day = [
+    ['09:34', 'old_clay', 'A body', 'A grey shape made by a script. Two stumps mark where the antlers will grow.'],
+    ['09:46', 'old_float1', 'No legs', 'The first colours, and the legs are missing. He floats over a green field.'],
+    ['10:01', 'old_title', 'A button to start', 'Green carpet, toy trees and six elk. This is the draft that got the first verdict.'],
+    ['10:37', 'v1_gold', 'Gold', 'Light and sky now come from a real photograph, and the grass stands in blades. The trees are still flat.'],
+    ['11:01', 'v1_herd', 'Version one', 'A herd, a sunrise and an old car that you can ram. At 11:04 it opened from a link for the first time.'],
+    ['11:47', 'bug_head', 'Only a head', 'Some mistakes are funny. For a moment just his head and antlers were drawn.'],
+    ['12:18', 'v2_lock', 'Version two', 'Two bulls lock antlers and push. Now there is damage, and the car is as solid as it looks.'],
+    ['13:28', 'regions', 'Version three begins', 'Eight helpers start at the same time. One of them divides the bull into regions, so that a wound knows where it is.'],
+    ['14:03', 'aspens', 'A real valley', 'Aspens in their autumn colour, spruces, and mountains built from public height data.'],
+    ['15:46', 'fight3', 'A fight you can read', 'The rival shows what he is about to do. You have a moment to answer.'],
+    ['17:49', 'bug_wolf', 'The white wolf', 'The wolves arrive. A fault in the fur turns them into ghosts for a while.'],
+    ['18:06', 'bugle_v3', 'The call', 'Neck out, antlers back, mouth wide open. The whole throat works.'],
+    ['22:54', 'snow_dig', 'Snow', 'The grass is covered, so he digs for it with a foreleg.'],
+    ['Today', 's_end', 'The morning after', 'Almost a day after the wish. Four reviewers have looked for mistakes, and the helpers have repaired what they could.'],
+  ];
+  const reel = $('#reel'), clock = $('#clock');
+  const li = day.map(([t, src, h, p]) => { const li = el('li', {}, el('div', { class: 'pic' }, el('img', { src: M + src + '.jpg', alt: h, loading: 'lazy' })), el('time', { text: t }), el('h3', { text: h }), el('p', { text: p })); reel.append(li); return li; });
+  const left = i => li[i].offsetLeft - li[0].offsetLeft, step = d => go(Math.max(0, Math.min(li.length - 1, at + d)));
+  let at = 0;
+  const go = i => { reel.scrollTo({ left: left(i), behavior: calm.matches ? 'auto' : 'smooth' }); mark(i); };
+  const back = el('button', { type: 'button', class: 'step', text: 'Back' }), next = el('button', { type: 'button', class: 'step', text: 'Next' });
+  back.onclick = () => step(-1); next.onclick = () => step(1); clock.append(back, next);
+  const stops = day.map(([t, , h], i) => { const b = el('button', { type: 'button', 'aria-label': t + ', ' + h, text: t }); b.onclick = () => go(i); clock.append(b); return b; });
+  const mark = i => { at = i; stops.forEach((b, k) => (k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'))); back.disabled = i === 0; next.disabled = i === li.length - 1; };
+  let wait; reel.addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(() => { let b = 0, d = 1e9; const x = reel.scrollLeft, end = x > reel.scrollWidth - reel.clientWidth - 4; li.forEach((e, i) => { const q = Math.abs(left(i) - x); if (q < d) (d = q), (b = i); }); mark(end ? Math.max(b, at) : b); }, 90); }, { passive: true });
+  reel.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); else return; e.preventDefault(); });
+  mark(0);
+
+  // ---- before and after
+  for (const c of document.querySelectorAll('.cmp')) {
+    const d = c.dataset, r = el('input', { type: 'range', min: 0, max: 100, value: 50, step: 1, 'aria-label': d.name });
+    const say = () => { c.style.setProperty('--x', r.value + '%'); r.setAttribute('aria-valuetext', `${r.value} % ${d.l}, ${100 - r.value} % ${d.r}`); };
+    c.append(el('img', { src: M + d.new + '.jpg', alt: d.r, loading: 'lazy', draggable: 'false' }), el('img', { class: 'old', src: M + d.old + '.jpg', alt: d.l, loading: 'lazy', draggable: 'false' }), el('i'), el('span', { class: 'l', text: d.l }), el('span', { class: 'r', text: d.r }), r);
+    // the range would only follow its small thumb, so the line follows the finger itself
+    const drag = e => { const b = c.getBoundingClientRect(); r.value = Math.round(((e.clientX - b.left) / b.width) * 100); say(); };
+    r.addEventListener('pointerdown', e => { drag(e); r.setPointerCapture?.(e.pointerId); const mv = q => drag(q), up = () => { r.removeEventListener('pointermove', mv); r.removeEventListener('pointerup', up); r.removeEventListener('pointercancel', up); say(); }; r.addEventListener('pointermove', mv); r.addEventListener('pointerup', up); r.addEventListener('pointercancel', up); });
+    r.addEventListener('input', say); say();
+  }
+
+  // ---- the valley
+  const mos = [
+    ['w3', 'film:bear', 'A grizzly bear stands up on his hind legs', 'The grizzly stands up to see and smell better. Back off slowly.'],
+    ['w3', 'film:wolves', 'Wolves come close to the bull', 'Wolves come in a pack and test him from several sides.'],
+    ['w4', 'film:car', 'A pickup drives along the track past a parked off-roader, elk behind it', 'Behind the wheel sit calm people, tourists, farmers, a ranger and people in a hurry.'],
+    ['', 's_wolf', 'A grey wolf in the grass', 'A grey wolf in winter fur.'],
+    ['', 's_bison', 'A bison', 'Bison roll in the dust.'],
+    ['', 's_deer', 'A mule deer', 'Mule deer flee in high leaps.'],
+    ['last', 's_calf', 'A spotted calf lies in the grass in front of its mother', 'A calf in June, with its mother.'],
+  ];
+  for (const [w, src, alt, cap] of mos) { const f = el('figure', { class: w }); if (src.startsWith('film:')) f.append(el('div', { class: 'film', 'data-film': src.slice(5), 'data-label': alt })); else f.append(el('img', { src: M + src + '.jpg', alt, loading: 'lazy' })); f.append(el('figcaption', { text: cap })); $('#mos').append(f); }
+
+  // ---- moving pictures: loaded near the screen, played on it
+  const sign = on => (on ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>' : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>');
+  const near = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting && !e.target.src) { e.target.src = e.target.dataset.src; e.target.load(); near.unobserve(e.target); if (e.target.want) e.target.play().catch(() => {}); } }), { rootMargin: '500px 0px' });
+  const seen = new IntersectionObserver(l => l.forEach(e => { const v = e.target; v.want = e.isIntersecting && !v.held; if (v.want && v.src) v.play().catch(() => {}); else if (!v.want) v.pause(); }), { threshold: 0.2 });
+  const films = new Set(['bear', 'bugle', 'car', 'court', 'gallop', 'june', 'legs', 'lie', 'lock', 'snow', 'walk', 'wolves']);
+  for (const f of document.querySelectorAll('.film')) {
+    const n = f.dataset.film;
+    if (!films.has(n)) { f.append(el('img', { src: M + n + '.jpg', alt: f.dataset.label })); continue; }
+    const v = el('video', { poster: M + n + '.jpg', muted: '', playsinline: '', loop: '', preload: 'none', 'aria-label': f.dataset.label, 'data-src': M + n + '.mp4' }), b = el('button', { type: 'button' });
+    v.muted = true; v.held = calm.matches; const show = () => { b.innerHTML = sign(!v.paused); b.setAttribute('aria-label', (v.paused ? 'Play' : 'Pause') + ' this film'); };
+    b.onclick = () => { if (v.paused) { v.held = false; v.want = true; if (!v.src) { v.src = v.dataset.src; v.load(); } v.play().catch(() => {}); } else { v.held = true; v.pause(); } };
+    // Safari wants films in parts, and not every server can do that: then the whole film is fetched first
+    v.addEventListener('error', () => { if (v.whole || !v.src) return; v.whole = true; fetch(v.dataset.src).then(r => (r.ok ? r.blob() : Promise.reject())).then(d => { v.src = URL.createObjectURL(new Blob([d], { type: 'video/mp4' })); if (v.want) v.play().catch(() => {}); }).catch(() => {}); });
+    v.addEventListener('play', show); v.addEventListener('pause', show); show(); f.append(v, b); near.observe(v); seen.observe(v);
+  }
+
+  // ---- eleven chapters
+  const chap = [
+    ['12 September', 'First frost', 'The herd bull beat you a week ago. You have hardly eaten since.'],
+    ['17 September', 'Find your voice', 'A bull is heard long before he is seen.'],
+    ['19 September', 'Mud and bark', 'Cows judge a bull by his voice first, and then by his smell.'],
+    ['21 September', 'The young bull', 'He has followed you for days. Today he wants to know.'],
+    ['24 September', 'The first cow', 'One of them has left the herd bull. She is not looking for the next fight.'],
+    ['28 September', 'Hold them', 'The herd bull is busy with another one. His cows are standing about alone.'],
+    ['3 October', 'The long night', 'The scarred bull came with the storm. Nobody could have held him.'],
+    ['6 October', 'The scarred bull', 'He is back, and he never comes from the front.'],
+    ['9 October', 'The herd bull', 'There is one bull left, and he has been waiting for you.'],
+    ['21 October', 'First snow', 'The grass up here is finished. They look at you now.'],
+    ['8 June', 'Next June', 'The snow is gone, the antlers are growing again, and there are more of you than before.'],
+  ];
+  $('#chap').append(...chap.map(([d, n, t]) => el('li', {}, el('time', { text: d }), el('b', { text: n }), el('span', { text: t }))));
+
+  // ---- everything
+  const map = [
+    ['Body', '67 joints, a spine that bends in the gallop, shoulders that slide under the skin.'],
+    ['Gait', 'Walk, trot, canter and gallop from one set of rules. Hooves stay where they stand, also on slopes and in water.'],
+    ['Weight', 'Every push of a leg lifts and tips the trunk. Landing after a jump sinks him deep.'],
+    ['Face', 'Lids, ears, nostrils, lips, jaw and tongue. The face shows fear, anger, tiredness and tenderness.'],
+    ['Coat', 'Short hair on the flank, a long mane at the neck. It gets wet, muddy and white with snow.'],
+    ['Blood', 'Wounds open where he was hit, run, dry and heal. Each place changes how he moves.'],
+    ['Small habits', 'Scratching, shaking, licking, rubbing, pawing, rolling, kicking out behind.'],
+    ['The herd', 'Cows graze, rest, chew and warn. They take fright one after the other, never all at once.'],
+    ['Love', 'Smell, wait, touch, walk side by side. She can say no.'],
+    ['Calves', 'They fall, get up, drink and follow. They need their mother.'],
+    ['Fights', 'Signs before every blow, bracing, side steps, turning and locked antlers. Rivals have habits, and they come back with their scars.'],
+    ['Needs', 'Food, water, rest, relief and mud. Eaten grass stays eaten.'],
+    ['The land', 'A creek with a pool, a track, a fence, fallen logs, woods with clearings, meadows of bitten and of tall grass.'],
+    ['Light', 'Low sun, mist, storm light, dusk and moon. The hour moves the shadows.'],
+    ['Weather', 'Wind bends the grass, rain wets the coat, snow covers the ground and the backs.'],
+    ['Other animals', 'Wolves, a grizzly, bison, mule deer, a fox, hares, squirrels, grouse, ravens and insects.'],
+    ['Cars', 'Five kinds that drive and one that is parked. Drivers with tempers, brakes, lights and horns.'],
+    ['Sound', 'Calculated in the browser, placed left and right, near and far.'],
+    ['Music', 'Quiet, and it can be turned off.'],
+    ['Camera', 'It looks for a free view, keeps the rival in the picture and makes films of the big moments.'],
+    ['Controls', 'Touch, keyboard with mouse, and gamepad. The hints on the screen follow what you use.'],
+    ['Story', 'Eleven chapters with goals. After that a free valley, with a new task for every day.'],
+    ['Difficulty', 'Easy, normal and hard change how the rivals think. After a loss you try again within 2.4 seconds.'],
+    ['Saving', 'Every one of the 52 steps can be continued later, and so can life in the free valley.'],
+    ['Speed', 'If a device gets slow, the game lowers fine detail bit by bit.'],
+    ['Honesty', 'What was not tested is written down. You find it further below.'],
+  ];
+  $('#map').append(...map.map(([h, p]) => el('div', {}, el('h3', { text: h }), el('p', { text: p }))));
+
+  // ---- the work in numbers
+  const nums = [['51,000', 'lines of code in the game, in readable form'], ['159', 'test programs written next to it'], ['1,462', 'pictures in the record of the work'], ['184', 'broken off movements, none of them ended in a fall'], ['0.34 m', 'the longest jump of the camera in a whole season'], ['46 MB', 'the whole game with pictures and shapes']];
+  $('#nums').append(...nums.map(([n, t]) => el('div', {}, el('dt', { text: n }), el('dd', { text: t }))));
+
+  // ---- the reviewers
+  const found = [
+    ['The night was so dark that you could not see the bull.', 'Moon and sky give more light now. The last picture on this page shows it.'],
+    ['Two dark bands lay across his back.', 'Light now runs softly through the hair, so there is no hard edge any more.'],
+    ['Blood on the grass was bright red like paint.', 'It is darker now and turns brown within a minute.'],
+    ['From behind, his hind legs stood like the frame of a door.', 'The thighs were built again. The gap between them shrank from 17 to 4 centimetres.'],
+    ['His antlers went 123 centimetres deep into a fallen log while he grazed.', 'Logs, rails and posts are solid now. The same test shows 0.'],
+    ['In the love scene one head often hid the other.', 'Both faces can be seen for 97 to 100 % of the scene.'],
+    ['One chapter could never be finished if the cow died.', 'The chapter now finds a way on.'],
+    ['On a phone you could not see where the thumb stick was.', 'The stick is visible.'],
+    ['The best move in a fight was never explained.', 'The game now tells you, and a yellow sign shows the right moment.'],
+    ['Some phones with quick screens would have shown only 45 pictures a second.', 'The game now finds the right beat.'],
+  ];
+  $('#found').append(...found.map(([a, b]) => el('li', {}, el('b', { text: a }), el('span', { text: b }))));
+
+  // ---- charts
+  const NS = 'http://www.w3.org/2000/svg', css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const svg = (box, h, draw) => { const paint = () => { const w = box.clientWidth; if (!w) return; const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', `0 0 ${w} ${h}`); s.setAttribute('height', h); s.setAttribute('role', 'img'); const add = (t, a, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; s.append(e); return e; }; draw(add, w, s); box.replaceChildren(s); }; const chartSize = new ResizeObserver(paint); chartSize.observe(box); };
+  const tip = (e, t) => { const q = document.createElementNS(NS, 'title'); q.textContent = t; e.append(q); };
+  // a bar that is square at its foot and round at its end
+  const bar = (add, x, y, w, h, fill) => { const r = Math.min(4, w / 2, h / 2); return add('path', { d: `M${x} ${y}h${Math.max(0, w - r)}q${r} 0 ${r} ${r}v${h - 2 * r}q0 ${r} ${-r} ${r}h${-Math.max(0, w - r)}z`, fill }); };
+
+  { // hooves on the ground
+    const G = [['Walk', 0.63, 0.63, [0, 0.385, 0.5, 0.885]], ['Trot', 0.41, 0.41, [0, 0.59, 0.5, 0.09]], ['Gallop', 0.25, 0.27, [0, 0.45, 0.08, 0.21]]], legs = [['left hind', 0], ['left fore', 1], ['right fore', 3], ['right hind', 2]];
+    svg($('#feet > div'), 330, (add, w, s) => {
+      s.setAttribute('aria-label', 'Which hooves are on the ground in walk, trot and gallop'); const x0 = 82, W = w - x0;
+      G.forEach(([n, dF, dH, at], g) => { const y0 = 24 + g * 108; add('text', { x: 0, y: y0 - 6 }, n);
+        legs.forEach(([l, i], j) => { const y = y0 + 6 + j * 18, d = i % 2 ? dF : dH; add('text', { x: x0 - 10, y: y + 11, 'text-anchor': 'end', class: 'dim', 'font-size': 13 }, l); add('rect', { x: x0, y, width: W, height: 12, fill: css('--haze-2') });
+          for (let k = -1; k < 2; k++) { const a = Math.max(0, (at[i] + k) / 2), b = Math.min(1, (at[i] + k + d) / 2); if (b > a) tip(add('rect', { x: x0 + a * W, y, width: (b - a) * W, height: 12, rx: 3, fill: i % 2 ? css('--g3') : css('--g2') }), `${n}, ${l}: on the ground for ${Math.round(d * 100)} % of the stride`); } }); });
+    });
+    $('#feet').append(el('ul', { class: 'key' }, el('li', {}, el('b', { style: 'background:var(--g2)' }), 'Hind legs'), el('li', {}, el('b', { style: 'background:var(--g3)' }), 'Forelegs')));
+  }
+  { // pitch, real and calculated
+    const P = [['Bull, bugle', [618, 1773, 2359], [497, 1954, 2421]], ['Cow', [503, 1500, 2114], [629, 1325, 1783]], ['Calf', [744, 1419, 1899], [909, 1447, 1833]]];
+    svg($('#pitch > div'), 268, (add, w, s) => {
+      s.setAttribute('aria-label', 'Pitch of real calls and of the calls in the game'); const x = f => 6 + ((f - 300) / 2300) * (w - 34);
+      for (const f of [500, 1000, 1500, 2000, 2500]) { add('line', { x1: x(f), x2: x(f), y1: 6, y2: 236, stroke: css('--line'), 'stroke-width': 1 }); add('text', { x: x(f), y: 258, 'text-anchor': 'middle', class: 'dim', 'font-size': 13 }, f.toLocaleString('en')); }
+      P.forEach(([n, real, ours], i) => { const y = 24 + i * 78; add('text', { x: 0, y, 'paint-order': 'stroke', stroke: css('--haze'), 'stroke-width': 5 }, n); [[real, y + 18, css('--was'), 'real'], [ours, y + 36, css('--g2'), 'game']].forEach(([v, yy, c, who]) => { add('line', { x1: x(v[0]), x2: x(v[2]), y1: yy, y2: yy, stroke: c, 'stroke-width': 2 }); v.forEach(f => tip(add('circle', { cx: x(f), cy: yy, r: 5.5, fill: c, stroke: css('--haze'), 'stroke-width': 2 }), `${n}, ${who}: ${f} hertz`)); }); });
+    });
+    $('#pitch').append(el('ul', { class: 'key' }, el('li', {}, el('b', { style: 'background:var(--was)' }), 'Real elk, mean of a published study'), el('li', {}, el('b', { style: 'background:var(--g2)' }), 'The game')));
+  }
+  { // wins
+    const R = [['The young bull', [100, 83, 68]], ['The scarred bull', [100, 58, 41]], ['The herd bull', [96, 33, 17]]], C = ['--g1', '--g2', '--g3'], D = ['Easy', 'Normal', 'Hard'];
+    svg($('#wins > div'), 294, (add, w, s) => { s.setAttribute('aria-label', 'Share of fights won against three bulls'); const W = w - 52; R.forEach(([n, v], i) => { const y = 16 + i * 98; add('text', { x: 0, y }, n); v.forEach((k, j) => { const yy = y + 10 + j * 22; tip(bar(add, 0, yy, Math.max(4, (W * k) / 100), 18, css(C[j])), `${n}, ${D[j]}: ${k} of 100 fights won`); add('text', { x: (W * k) / 100 + 8, y: yy + 14, 'font-size': 14 }, k + ' %'); }); }); });
+  }
+  { // depth
+    const R = [['Head on', 18.5, 0], ['Dead animal on the ground', 17.2, 0.5], ['Cow from the front', 16.2, 1.4], ['Three bulls at once', 14.4, 2.7], ['Locked antlers', 7.9, 0], ['Hit from behind', 7.8, 3.4], ['Broadside', 5.3, 0.4], ['Hit from the side', 1.4, 3.2]];
+    svg($('#clip > div'), R.length * 43 + 4, (add, w, s) => { s.setAttribute('aria-label', 'Depth of antlers in a body before and after, in centimetres'); const W = w - 60; R.forEach(([n, a, b], i) => { const y = 14 + i * 43, x = v => 4 + (v / 18.5) * W; add('text', { x: 0, y, 'font-size': 14, class: 'dim' }, n); add('line', { x1: x(Math.min(a, b)), x2: x(Math.max(a, b)), y1: y + 11, y2: y + 11, stroke: css('--line'), 'stroke-width': 2 }); tip(add('circle', { cx: x(a), cy: y + 11, r: 5.5, fill: css('--was') }), `${n}: before ${a} cm`); tip(add('circle', { cx: x(b), cy: y + 11, r: 5.5, fill: css('--g2') }), `${n}: after ${b} cm`); const hi = Math.max(a, b); add('text', { x: x(hi) + 11, y: y + 16, 'font-size': 14 }, hi === a ? `${a} to ${b}` : `${a} to ${b}`); }); });
+  }
+  { // frame times
+    const R = [['Standing', [6.7, 4.9, 5.3]], ['In a fight', [9.3, 6.4, 6.7]], ['In the herd', [8, 6.7, 6.3]], ['Beside moving cars', [null, 5, 5.4]], ['Wolves and deer', [null, 8, 7.7]], ['Wolves, bear, bison and deer', [null, null, 7.4]]], C = ['--was', '--g1', '--g2'], B = ['Build 1', 'Build 2', 'Build 4'];
+    let H = 26; const Y = R.map(([, v]) => { const y = H; H += 26 + v.filter(k => k != null).length * 20; return y; });
+    svg($('#speed > div'), H + 4, (add, w, s) => { s.setAttribute('aria-label', 'Time per picture on an M1 laptop, in milliseconds'); const W = w - 44, x = v => (v / 9.5) * W, late = []; R.forEach(([n, v], i) => { let y = Y[i] + 8; add('text', { x: 0, y }, n); y += 8; v.forEach((k, j) => { if (k == null) return; tip(bar(add, 0, y, x(k), 16, css(C[j])), `${n}, ${B[j]}: ${k} ms`); late.push([x(k) + 8, y + 13, k.toFixed(1)]); y += 20; }); }); add('line', { x1: x(8.3), x2: x(8.3), y1: 18, y2: H, stroke: css('--ink'), 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }); add('text', { x: x(8.3), y: 12, 'text-anchor': 'middle', 'font-size': 13 }, '8.3'); late.forEach(([x, y, t]) => add('text', { x, y, 'font-size': 14, 'paint-order': 'stroke', stroke: css('--haze'), 'stroke-width': 6, 'stroke-linejoin': 'round' }, t)); });
+  }
+}
+</script>
+</body>
+</html>
