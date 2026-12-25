@@ -75,3 +75,7 @@ Checks that draw pictures need a browser: `npx playwright-core install chromium`
 - Rocks look simple up close.
 
 Made by one person with ideas and Claude, an AI, with the code.
+
+## Licence
+
+[MIT](LICENSE): use it, change it and share it, as long as the copyright notice stays with it. The pictures and scans from other people are public domain or CC0, see [CREDITS.md](CREDITS.md).
