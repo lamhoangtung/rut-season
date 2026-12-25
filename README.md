@@ -2,9 +2,9 @@
 
 A third-person 3D game for the browser. You are a wild bull elk, from the first frost to the calves in June.
 
-**[Play it](https://elk.lamhoangtung.io.vn/)** · [Watch the trailer](https://elk.lamhoangtung.io.vn/story/media/trailer.mp4) (54 seconds, with sound, [Full HD file](https://github.com/lamhoangtung/rut-season/releases/latest/download/rut-season-trailer.mp4)) · [How it was made](https://elk.lamhoangtung.io.vn/story/)
+**[Play it](https://elk.lamhoangtung.io.vn/)** · [Watch the trailer on YouTube](https://youtu.be/iQX-aycVXI0) (54 seconds, with sound, [Full HD file](https://github.com/lamhoangtung/rut-season/releases/latest/download/rut-season-trailer.mp4)) · [How it was made](https://elk.lamhoangtung.io.vn/story/)
 
-[![Rut season. Play it free in your browser](https://elk.lamhoangtung.io.vn/story/media/trailer.jpg)](https://elk.lamhoangtung.io.vn/story/media/trailer.mp4)
+[![Rut season. Play it free in your browser](https://elk.lamhoangtung.io.vn/story/media/trailer.jpg)](https://youtu.be/iQX-aycVXI0)
 
 - Eleven chapters, about 20 to 30 minutes, with saved progress and three difficulty levels. After that, free roam with a task for every day.
 - He walks, trots, gallops, sidesteps, jumps, grazes, drinks, lies down, rests and gets up. Every hoof is planted by the game itself, there are no recorded animations.
