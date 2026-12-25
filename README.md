@@ -74,7 +74,7 @@ Checks that draw pictures need a browser: `npx playwright-core install chromium`
 - When he strikes a log, antlers or head can go in by up to 20 cm for a split second.
 - Rocks look simple up close.
 
-Made by one person with ideas and Claude, an AI, with the code.
+Made by one person with ideas and Opus 5.6, an AI, with the code.
 
 ## Licence
 
